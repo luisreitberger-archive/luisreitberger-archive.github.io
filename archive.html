@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-page="archive" data-root="" data-crumbs="[[&quot;Archive&quot;, &quot;&quot;]]">
+<html lang="en" data-page="archive" data-sub="all" data-root="" data-crumbs="[[&quot;Archive&quot;, &quot;&quot;]]">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,25 +23,25 @@ try {
 <section class="box">
   <div class="page-head">
     <div>
-      <h1 class="display display-l">Archive.</h1>
+      <h1 class="display display-l">The Archive.</h1>
       <p class="sub">Everything, newest first.</p>
     </div>
-    <img class="bloc-art" src="assets/img/bloc-head-1.svg" alt="">
-    <div style="display:flex; flex-direction:column; align-items:flex-end; gap:10px">
+    <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px">
       <div class="seg" id="views" role="group" aria-label="View"><button type="button" data-view="grid" aria-pressed="true">Grid</button><button type="button" data-view="list" aria-pressed="false">List</button></div>
       <p class="meta" id="archive-status" role="status" style="margin:0"></p>
     </div>
   </div>
-  <div class="tiles" id="view-grid"><div class="tiles" id="tiles" style="display:contents"></div></div>
-  <div id="view-list" hidden style="padding: 0 16px 16px">
-<table class="table">
-  <caption class="sr-only">All projects</caption>
-  <thead><tr><th scope="col">No.</th><th scope="col">Project</th><th scope="col">Year</th><th scope="col" class="hide-s">Category</th></tr></thead>
-  <tbody id="rows"></tbody>
-</table>
+  <div id="view-grid"><div class="tiles" id="tiles"></div></div>
+  <div id="view-list" hidden>
+    <table class="table">
+      <caption class="sr-only">All projects</caption>
+      <thead><tr><th scope="col">No.</th><th scope="col">Project</th><th scope="col">Year</th><th scope="col">Category</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
   </div>
 </section>
-<div class="band" aria-hidden="true"><span></span><span></span><span></span></div>
+<nav class="trail" id="trail" aria-label="Breadcrumb"></nav>
+<hr class="rule">
 </main>
 <footer class="site-footer" id="site-footer"></footer>
 <script src="assets/js/projects.js"></script>

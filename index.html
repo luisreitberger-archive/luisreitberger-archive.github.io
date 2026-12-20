@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-page="index" data-root="" data-crumbs="[]">
+<html lang="en" data-page="index" data-sub="latest" data-root="" data-crumbs="[]">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,18 +27,14 @@ try {
       <p class="display display-xl">Luis Reitberger<br>Archive.</p>
       <p class="sub">Selected work, collected<br>one project at a time.</p>
     </div>
-    <img class="bloc-art" src="assets/img/bloc-hero.svg" alt="" width="560" height="300">
-    <div>
-      <p class="lead" style="margin:0 0 14px; max-width: 34ch">An ongoing archive of projects in design and fashion. Pick a project on the right or open the whole archive.</p>
-      <a class="btn" href="archive.html">Open the archive &rsaquo;</a>
-    </div>
+    <p class="lead" style="margin:0; font-weight:bold; color:#333">Design and fashion projects &middot; 2026 &ndash;</p>
   </div>
   <div id="hero-cells"></div>
 </section>
 
-<section class="news" aria-label="Headlines">
+<section class="news" id="latest" aria-label="Headlines">
   <div class="when" id="news-when"></div>
-  <div class="news-bar"><span class="label"><span class="dot dot--new" aria-hidden="true"></span>Latest</span><span class="item" id="news-item"></span></div>
+  <div class="news-bar"><span class="label">Latest Headlines</span><span class="item" id="news-item"></span></div>
 </section>
 
 <section class="cards" id="cards" aria-label="Projects"></section>
@@ -51,32 +47,30 @@ try {
     </div>
   </section>
   <section class="col">
-    <div class="kachel">
-      <div class="kachel-head"><b>Archive</b><a class="meta" href="archive.html">See everything</a></div>
-      <p class="zahl-gross" id="glance-count">00</p>
-      <p class="meta" style="margin:0">projects so far</p>
-      <div class="rows" id="glance"></div>
-      <div class="legend"><span><span class="dot dot--new"></span>New</span><span><span class="dot dot--quiet"></span>In the archive</span></div>
+    <div class="box dl">
+      <div class="dl-head">Archive</div>
+      <div id="latest-rows"></div>
     </div>
-    <div class="group" style="margin-top:22px">
+    <div class="group" style="margin-top:20px">
       <h2>About</h2>
-      <p class="entry" style="margin-top:0"><a href="about.html">Luis Reitberger</a>. Two lines about who you are and what you do. Education, focus, where you are based.</p>
+      <p class="entry"><a href="about.html">Luis Reitberger</a>. Two lines about who you are and what you do. Education, focus, where you are based.</p>
     </div>
   </section>
   <section class="col">
     <div class="group">
-      <h2>Work together</h2>
-      <p class="entry" style="margin-top:0">Open for internships, freelance projects and collaborations.</p>
-      <p style="margin:12px 0 0"><a class="btn btn--action" href="contact.html">Get in touch</a></p>
+      <h2>Work Together</h2>
+      <p class="entry"><a href="contact.html">Contact</a>. Open for internships, freelance projects and collaborations.</p>
+      <p class="entry"><a href="about.html#experience">CV</a>. Education, experience and skills on one page.</p>
     </div>
     <div class="group">
       <h2>Elsewhere</h2>
-      <p class="entry" style="margin-top:0"><a href="contact.html">Instagram</a>. Work in progress and process.</p>
-      <p class="entry"><a href="contact.html">LinkedIn</a>. CV and experience.</p>
+      <p class="entry"><a href="contact.html">Instagram</a>. Work in progress and process.</p>
+      <p class="entry"><a href="contact.html">LinkedIn</a>. The professional profile.</p>
     </div>
   </section>
 </div>
-<div class="band" aria-hidden="true"><span></span><span></span><span></span></div>
+<nav class="trail" id="trail" aria-label="Breadcrumb"></nav>
+<hr class="rule">
 </main>
 <footer class="site-footer" id="site-footer"></footer>
 <script src="assets/js/projects.js"></script>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-page="archive" data-root="../" data-crumbs="[[&quot;Archive&quot;, &quot;archive.html&quot;], [&quot;Placeholder Project 03&quot;, &quot;&quot;]]">
+<html lang="en" data-page="projects" data-sub="placeholder-03" data-root="../" data-crumbs="[[&quot;Archive&quot;, &quot;archive.html&quot;], [&quot;Placeholder Project 03&quot;, &quot;&quot;]]">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,10 +22,9 @@ try {
 <main id="main">
 <section class="p-hero">
   <div class="ph"><img src="../assets/img/project-03-01.svg" alt="Cover image placeholder"></div>
-  <div>
-    <p class="meta">No. 03 &middot; 2026</p>
-    <h1 class="display display-xl" style="margin-top:6px">Placeholder<br>Project 03.</h1>
-    <p class="sub">A one-line promise of what<br>this project is about.</p>
+  <div style="text-align:center">
+    <h1 class="display display-xl">Placeholder Project 03</h1>
+    <p class="sub">A one-line promise of<br>what this project is about.</p>
   </div>
 </section>
 
@@ -42,45 +41,47 @@ try {
     <dt>Tools</dt><dd>Software, materials, techniques</dd>
   </dl>
   <div class="prose">
-    <h2 id="overview">Overview</h2>
-    <p><b>What it is, in one sentence.</b> Two or three sentences on the brief: what the question was, who it was for and why it mattered. Keep it concrete and short so a recruiter gets it while skimming.</p>
+    <p class="intro" id="overview">What it is, in one sentence. The project in a single bold line, the way a product page opens.</p>
+    <p>Two or three sentences on the brief: what the question was, who it was for and why it mattered. Keep it concrete and short so a recruiter gets it while skimming.</p>
     <p>A second paragraph on the idea and the result. What did you make, and what is the one thing someone should remember about it?</p>
-    <h2 id="process">Process</h2>
-    <p>Research, references, first sketches, what changed along the way. This is where the thinking behind the work shows.</p>
+    <p id="process"><b>Process.</b> Research, references, first sketches, what changed along the way. This is where the thinking behind the work shows.</p>
     <p>Optional: a decision you made and why, or a constraint that shaped the result.</p>
   </div>
   <aside class="aside">
+    <div class="group" style="text-align:center">
+      <a class="btn btn--gel" href="../contact.html">Get in touch</a>
+    </div>
     <div class="group">
-      <h2 class="display display-s" style="margin-bottom:6px">Facts</h2>
-      <p class="entry" style="margin-top:0">Place for a key number, a quote or an award. Delete if not needed.</p>
+      <p class="entry" style="margin:0"><a href="../archive.html">The Archive</a>. Every project, newest first.</p>
+      <p class="entry"><a href="../about.html">About</a>. Who made this and why.</p>
     </div>
     <hr>
     <div class="group">
-      <p class="meta" style="margin:0 0 8px">Interested in this kind of work?</p>
-      <a class="btn btn--action" href="../contact.html">Get in touch</a>
+      <p style="margin:0"><b>Facts</b><br>Place for a key number, a quote or an award. Delete if not needed.</p>
     </div>
   </aside>
 </div>
 
 <section class="viewer box" id="images" data-viewer="placeholder-03" tabindex="0" aria-label="Image viewer. Use the arrow keys to browse.">
-  <div class="viewer-stage"><div class="ph"><img src="../assets/img/project-03-01.svg" alt=""></div>
-    <div class="viewer-float"><button type="button" data-prev aria-label="Previous image">&lsaquo;</button><span class="viewer-count" aria-live="polite"></span><button type="button" data-next aria-label="Next image">&rsaquo;</button></div>
+  <div class="viewer-bar">
+    <span class="viewer-count" aria-live="polite"></span>
+    <span class="viewer-nav"><button class="btn" type="button" data-prev>&lsaquo; Previous</button><button class="btn" type="button" data-next>Next &rsaquo;</button></span>
   </div>
+  <div class="viewer-stage"><div class="ph"><img src="../assets/img/project-03-01.svg" alt=""></div></div>
   <div class="viewer-caption"></div>
   <div class="thumbs"></div>
 </section>
 
-<section class="prose" id="credits" style="margin-top:28px; max-width: 560px">
-  <h2>Credits</h2>
-  <p>Collaborators, photographers, tutors, school. Name - role.</p>
+<section class="prose" id="credits" style="margin-top:22px">
+  <p><b>Credits.</b> Collaborators, photographers, tutors, school. Name, role.</p>
 </section>
 
 <nav class="pager" aria-label="More projects">
   <a class="btn" id="pager-prev" href="../archive.html">&lsaquo; Newer</a>
-  <a href="../archive.html">Back to the archive</a>
   <a class="btn" id="pager-next" href="../archive.html">Older &rsaquo;</a>
 </nav>
-<div class="band" aria-hidden="true"><span></span><span></span><span></span></div>
+<nav class="trail" id="trail" aria-label="Breadcrumb"></nav>
+<hr class="rule">
 </main>
 <footer class="site-footer" id="site-footer"></footer>
 <script src="../assets/js/projects.js"></script>

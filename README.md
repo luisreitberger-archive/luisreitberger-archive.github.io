@@ -7,7 +7,7 @@ Static HTML, CSS and JavaScript. No build step: GitHub Pages serves the files as
 ## Look
 
 - Layout and logic: a 2001-era website (tab bar attached to the top, rounded hero box with image grid, link columns, centered search, small footer, 88x31 badges).
-- Material: the bloc brand book (white paper, ink #1d1d1f, one orange #ff4f00 for the main action and "new" signals, hairlines, 16 px tiles, frosted glass on controls, flat graphic surfaces with growing-square grids).
+- Material: pure early-2000s Apple-style web (Aqua tabs and gel buttons, pinstripes, rounded boxes). bloc elements get added later on request.
 - Type: EB Garamond (self-hosted, for headlines) and Lucida Grande / Verdana for text.
 
 ## Add a project
