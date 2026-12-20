@@ -88,7 +88,7 @@
       '<div class="gap"><a href="' + root + 'contact.html">Contact Us</a> | <a href="' + root + 'imprint.html#privacy">Privacy Notice</a> | <a href="' + root + 'imprint.html">Imprint</a></div>' +
       "<p>Copyright &copy; " + year + ' Luis Reitberger. <a href="' + root + 'imprint.html">All rights reserved.</a></p>' +
       '<div class="badges">' +
-      '<a class="badge" href="' + root + 'index.html"><b>LR</b><span>LUIS<br>REITBERGER<br>ARCHIVE</span></a>' +
+      '<a class="badge" href="' + root + 'index.html"><b>&gt;&lt;</b><span>LUIS<br>REITBERGER<br>ARCHIVE</span></a>' +
       '<span class="badge badge--blue"><b>&#9679;</b><span>BEST VIEWED<br>ANYWHERE</span></span>' +
       '<a class="badge" href="https://pages.github.com/" rel="noopener"><b>GH</b><span>HOSTED ON<br>GITHUB</span></a>' +
       "</div>" +
@@ -208,7 +208,7 @@
     var loader = document.createElement("div");
     loader.className = "loader";
     loader.setAttribute("role", "status");
-    loader.innerHTML = '<div class="loader-card"><div class="loader-mark" aria-hidden="true">LR</div>' +
+    loader.innerHTML = '<div class="loader-card"><div class="loader-mark" aria-hidden="true">&gt;archive&lt;</div>' +
       '<div class="loader-name">Luis Reitberger Archive</div>' +
       '<div class="loader-track" aria-hidden="true"><div class="loader-fill"></div></div>' +
       '<span class="sr-only">Loading</span></div>';
@@ -237,25 +237,25 @@
   }
   var news = document.getElementById("news-item");
   if (news) {
-    news.innerHTML = '<a href="' + root + 'archive.html">The Archive is open: ' + projects.length + " projects from university and personal work.</a>";
+    news.innerHTML = '<a href="' + root + 'archive.html#year-2">Year 2, Semester 1 Projects are coming to an end.</a>';
     var when = document.getElementById("news-when");
     if (when) when.textContent = fmtDate(window.LR_UPDATED || "2026-12-20");
   }
+  /* Home order: pinned first, then by upload date, newest first */
+  var homeOrder = finished.filter(function (p) { return p.pinned; }).concat(
+    finished.filter(function (p) { return !p.pinned; }).map(function (p, i) { return [p, i]; })
+      .sort(function (a, b) { return a[0].added < b[0].added ? 1 : a[0].added > b[0].added ? -1 : a[1] - b[1]; })
+      .map(function (x) { return x[0]; }));
   var cards = document.getElementById("cards");
   if (cards) {
-    var c = "";
-    featured.slice(0, 3).forEach(function (p) {
-      c += '<a class="box card" href="' + href(p) + '"><span class="title" data-pk="' + p.slug + '.title">' + esc(p.title) + "</span>" +
+    cards.innerHTML = homeOrder.slice(0, 4).map(function (p) {
+      return '<a class="box card" href="' + href(p) + '"><span class="title" data-pk="' + p.slug + '.title">' + esc(p.title) + "</span>" +
         '<div class="body"><p data-pk="' + p.slug + '.summary">' + esc(p.summary) + '</p>' + thumb(p, 2) + '</div></a>';
-    });
-    c += '<a class="box card" href="' + root + 'archive.html"><span class="title">The Archive.</span>' +
-      '<div class="body"><p>University and personal work. ' + projects.length + ' entries so far.</p><div class="ph"><img src="' + root + 'assets/img/studio.svg" alt=""></div></div></a>';
-    cards.innerHTML = c;
+    }).join("");
   }
   var list = document.getElementById("project-list");
   if (list) {
-    var pick = featured.concat(finished.filter(function (p) { return featured.indexOf(p) < 0; })).slice(0, 6);
-    list.innerHTML = pick.map(function (p) {
+    list.innerHTML = homeOrder.slice(4, 9).map(function (p) {
       return '<p class="entry"><a href="' + href(p) + '">' + esc(p.title) + "</a>" + pinMark(p) + '. <span data-pk="' + p.slug + '.summary">' + esc(p.summary) + "</span></p>";
     }).join("");
   }

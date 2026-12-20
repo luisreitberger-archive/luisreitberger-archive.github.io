@@ -323,7 +323,7 @@ window.LR_PROJECTS = [
   "summary": "An analysis of the business and brand structure of Giorgio Armani, and how it shaped the fashion industry.",
   "context": "Application, Istituto Marangoni Talent Scholarship (accepted)",
   "ph": 3,
-  "added": "2026-12-20",
+  "added": "2026-12-20T22:00",
   "images": 6,
   "pinned": false,
   "covers": 3,
