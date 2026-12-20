@@ -64,9 +64,7 @@ a:hover { color: #0b2a99; }
 [hidden] { display: none !important; }
 
 /* ---------- header: Aqua tabs on pinstripes, sub-navigation row ---------- */
-.site-header {
-  background: repeating-linear-gradient(180deg, #ffffff 0 2px, #ececec 2px 4px);
-}
+.site-header { background: linear-gradient(180deg, #fff0e6 0%, #fff7f1 70%, #fffaf7 100%); }
 .tabbar {
   max-width: var(--wide);
   margin: 0 auto;
@@ -425,4 +423,15 @@ html.lr-intro body > *:not(.loader) { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .loader { display: none; }
+}
+
+/* ---------- cover: one central image, one word ---------- */
+.cover { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 12px; padding: 18px 0 6px; }
+.cover-img img { width: 100%; height: auto; }
+.cover-text { text-align: center; }
+.cover-title { font-size: clamp(72px, 12vw, 132px); letter-spacing: -0.05em; line-height: 0.85; }
+.cover-name { font-size: clamp(34px, 5vw, 54px); line-height: 0.95; margin-top: 14px; color: #8a8a8a; }
+@media (max-width: 560px) {
+  .cover { grid-template-columns: 1fr; }
+  .cover-text { order: -1; }
 }
