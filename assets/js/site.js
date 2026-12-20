@@ -25,6 +25,10 @@
     var p = String(iso).split("-");
     return months[parseInt(p[1], 10) - 1] + " " + parseInt(p[2], 10) + ", " + p[0];
   }
+  function cover(p) { return p.covers ? root + "assets/projects/" + p.slug + "/cover-01-s.webp" : ""; }
+  function thumb(p, n) {
+    return p.covers ? '<div class="ph real"><img src="' + cover(p) + '" alt=""></div>' : '<div class="ph"><img src="' + img(p, n) + '" alt=""></div>';
+  }
   function img(p, n) {
     return root + "assets/img/project-0" + (p.ph || 1) + "-" + String(n).padStart(2, "0") + ".svg";
   }
@@ -169,7 +173,7 @@
     var c = "";
     featured.slice(0, 3).forEach(function (p) {
       c += '<a class="box card" href="' + href(p) + '"><span class="title">' + esc(p.title) + "</span>" +
-        '<div class="body"><p>' + esc(p.summary) + '</p><div class="ph"><img src="' + img(p, 2) + '" alt=""></div></div></a>';
+        '<div class="body"><p>' + esc(p.summary) + '</p>' + thumb(p, 2) + '</div></a>';
     });
     c += '<a class="box card" href="' + root + 'archive.html"><span class="title">The Archive.</span>' +
       '<div class="body"><p>University and personal work. ' + projects.length + ' entries so far.</p><div class="ph"><img src="' + root + 'assets/img/studio.svg" alt=""></div></div></a>';
@@ -208,7 +212,7 @@
     var tile = function (p) {
       var on = p.status === "ongoing";
       var inner = '<span class="title">' + esc(p.title) + pinMark(p) + "</span>" + '<span class="tile-sub">' + esc(p.sub) + "</span>" +
-        '<div class="ph"><img src="' + img(p, 1) + '" alt=""></div><p>' + (on ? "In progress" : esc(p.year) + " &middot; " + esc(p.kind)) + "</p>";
+        '' + thumb(p, 1) + '<p>' + (on ? "In progress" : esc(p.year) + " &middot; " + esc(p.kind)) + "</p>";
       return on ? '<div class="tile is-ongoing" aria-label="' + esc(p.title) + ', in progress">' + inner + "</div>"
                 : '<a class="tile" href="' + href(p) + '">' + inner + "</a>";
     };
@@ -315,5 +319,102 @@
     });
     tlItems.forEach(function (d) { d.addEventListener("toggle", paintTl); });
     paintTl();
+  }
+
+  /* ---------- project covers ---------- */
+  var cv = document.querySelector(".cv");
+  if (cv) {
+    var slidesEl = cv.querySelectorAll(".cv-slide"), dotsEl = cv.querySelectorAll(".cv-dots button"), cvN = slidesEl.length, cvI = 1;
+    var cvCount = cv.querySelector(".cv-count");
+    var cvShow = function (i) {
+      cvI = (i - 1 + cvN) % cvN + 1;
+      slidesEl.forEach(function (s, k) { s.hidden = k + 1 !== cvI; });
+      dotsEl.forEach(function (d, k) { d.setAttribute("aria-current", k + 1 === cvI ? "true" : "false"); });
+      cvCount.textContent = String(cvI).padStart(2, "0") + " / " + String(cvN).padStart(2, "0");
+    };
+    cv.querySelector(".cv-prev").addEventListener("click", function () { cvShow(cvI - 1); });
+    cv.querySelector(".cv-next").addEventListener("click", function () { cvShow(cvI + 1); });
+    dotsEl.forEach(function (d) { d.addEventListener("click", function () { cvShow(parseInt(d.getAttribute("data-go"), 10)); }); });
+    cv.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { cvShow(cvI - 1); e.preventDefault(); }
+      if (e.key === "ArrowRight") { cvShow(cvI + 1); e.preventDefault(); }
+    });
+    var tx = null;
+    cv.addEventListener("touchstart", function (e) { tx = e.touches[0].clientX; }, { passive: true });
+    cv.addEventListener("touchend", function (e) {
+      if (tx === null) return;
+      var dx = e.changedTouches[0].clientX - tx; tx = null;
+      if (Math.abs(dx) > 40) cvShow(cvI + (dx < 0 ? 1 : -1));
+    });
+    cvShow(1);
+  }
+
+  /* ---------- document viewer: pages, zoom, thumbnails, full screen ---------- */
+  var docEl = document.querySelector(".doc");
+  if (docEl) {
+    var scroller = docEl.querySelector(".doc-scroll"), pagesEl = docEl.querySelectorAll(".doc-page");
+    var thumbsEl = docEl.querySelectorAll(".doc-thumbs button"), countEl = docEl.querySelector(".doc-count"), zoomEl = docEl.querySelector(".doc-zoom");
+    var total = pagesEl.length, zoom = 1, curPage = 1;
+    var fitWidth = function () { return Math.min(scroller.clientWidth - 36, 760); };
+    var applyZoom = function () {
+      var w = Math.round(fitWidth() * zoom);
+      docEl.style.setProperty("--doc-w", w + "px");
+      docEl.querySelector(".doc-pages").style.width = Math.max(w + 36, scroller.clientWidth) + "px";
+      zoomEl.textContent = Math.round(zoom * 100) + "%";
+    };
+    var setZoom = function (z) {
+      var ratio = scroller.scrollTop / Math.max(1, scroller.scrollHeight);
+      zoom = Math.max(0.5, Math.min(3, z));
+      applyZoom();
+      scroller.scrollTop = ratio * scroller.scrollHeight;
+    };
+    var paintPage = function (n) {
+      curPage = n;
+      countEl.textContent = "Page " + n + " of " + total;
+      thumbsEl.forEach(function (b) { b.setAttribute("aria-current", b.getAttribute("data-page") === String(n) ? "true" : "false"); });
+    };
+    var goPage = function (n) {
+      n = Math.max(1, Math.min(total, n));
+      scroller.scrollTo({ top: pagesEl[n - 1].offsetTop - 18, behavior: reduceMotion ? "auto" : "smooth" });
+      paintPage(n);
+    };
+    scroller.addEventListener("scroll", function () {
+      var mid = scroller.scrollTop + scroller.clientHeight / 3, n = 1;
+      pagesEl.forEach(function (p, k) { if (p.offsetTop <= mid) n = k + 1; });
+      if (n !== curPage) paintPage(n);
+    });
+    docEl.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-doc]");
+      var t = e.target.closest("[data-page]");
+      if (t) { goPage(parseInt(t.getAttribute("data-page"), 10)); return; }
+      if (!b) return;
+      var a = b.getAttribute("data-doc");
+      if (a === "prev") goPage(curPage - 1);
+      if (a === "next") goPage(curPage + 1);
+      if (a === "in") setZoom(zoom + 0.25);
+      if (a === "out") setZoom(zoom - 0.25);
+      if (a === "fit") setZoom(1);
+      if (a === "full") {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else if (docEl.requestFullscreen) docEl.requestFullscreen();
+      }
+    });
+    scroller.addEventListener("keydown", function (e) {
+      if (e.key === "+" || e.key === "=") { setZoom(zoom + 0.25); e.preventDefault(); }
+      if (e.key === "-") { setZoom(zoom - 0.25); e.preventDefault(); }
+      if (e.key === "PageDown" || e.key === "ArrowRight") { goPage(curPage + 1); e.preventDefault(); }
+      if (e.key === "PageUp" || e.key === "ArrowLeft") { goPage(curPage - 1); e.preventDefault(); }
+    });
+    scroller.addEventListener("wheel", function (e) {
+      if (e.ctrlKey) { e.preventDefault(); setZoom(zoom * (e.deltaY < 0 ? 1.08 : 0.92)); }
+    }, { passive: false });
+    document.addEventListener("fullscreenchange", function () {
+      var f = docEl.querySelector('[data-doc="full"]');
+      f.textContent = document.fullscreenElement ? "Exit full screen" : "Full screen";
+      setTimeout(applyZoom, 50);
+    });
+    window.addEventListener("resize", applyZoom);
+    applyZoom();
+    paintPage(1);
   }
 })();

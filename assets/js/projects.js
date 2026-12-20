@@ -36,7 +36,9 @@ window.LR_PROJECTS = [
   "ph": 1,
   "added": "2026-12-20",
   "images": 6,
-  "pinned": false
+  "pinned": false,
+  "covers": 0,
+  "pages": 0
  },
  {
   "slug": "return-to-cliveden",
@@ -51,7 +53,9 @@ window.LR_PROJECTS = [
   "ph": 2,
   "added": "2026-12-20",
   "images": 6,
-  "pinned": false
+  "pinned": false,
+  "covers": 0,
+  "pages": 0
  },
  {
   "slug": "community-mansion",
@@ -66,7 +70,9 @@ window.LR_PROJECTS = [
   "ph": 3,
   "added": "2026-12-20",
   "images": 6,
-  "pinned": false
+  "pinned": false,
+  "covers": 0,
+  "pages": 0
  },
  {
   "slug": "burberry-ss27-merchandising",
@@ -81,7 +87,9 @@ window.LR_PROJECTS = [
   "ph": 1,
   "added": "2026-12-20",
   "images": 6,
-  "pinned": false
+  "pinned": false,
+  "covers": 0,
+  "pages": 0
  },
  {
   "slug": "catalyst",
@@ -96,7 +104,9 @@ window.LR_PROJECTS = [
   "ph": 1,
   "added": "2026-12-20",
   "images": 6,
-  "pinned": false
+  "pinned": false,
+  "covers": 0,
+  "pages": 0
  },
  {
   "slug": "textile-research-book",
@@ -111,7 +121,9 @@ window.LR_PROJECTS = [
   "ph": 3,
   "added": "2026-12-20",
   "images": 6,
-  "pinned": false
+  "pinned": false,
+  "covers": 0,
+  "pages": 0
  },
  {
   "slug": "burberry-brand-analysis",
@@ -126,7 +138,9 @@ window.LR_PROJECTS = [
   "ph": 2,
   "added": "2026-12-20",
   "images": 6,
-  "pinned": false
+  "pinned": false,
+  "covers": 0,
+  "pages": 0
  },
  {
   "slug": "off-white-36",
@@ -141,7 +155,9 @@ window.LR_PROJECTS = [
   "ph": 2,
   "added": "2026-12-20",
   "images": 6,
-  "pinned": false
+  "pinned": false,
+  "covers": 0,
+  "pages": 0
  },
  {
   "slug": "bottega-veneta-analysis",
@@ -156,7 +172,9 @@ window.LR_PROJECTS = [
   "ph": 3,
   "added": "2026-12-20",
   "images": 6,
-  "pinned": false
+  "pinned": false,
+  "covers": 0,
+  "pages": 0
  },
  {
   "slug": "frosted-translucency",
@@ -171,7 +189,9 @@ window.LR_PROJECTS = [
   "ph": 1,
   "added": "2026-12-20",
   "images": 6,
-  "pinned": false
+  "pinned": false,
+  "covers": 0,
+  "pages": 0
  },
  {
   "slug": "streetwear-industry-analysis",
@@ -186,7 +206,9 @@ window.LR_PROJECTS = [
   "ph": 2,
   "added": "2026-12-20",
   "images": 6,
-  "pinned": false
+  "pinned": false,
+  "covers": 0,
+  "pages": 0
  },
  {
   "slug": "strategy",
@@ -201,7 +223,9 @@ window.LR_PROJECTS = [
   "ph": 3,
   "added": "2026-12-20",
   "images": 6,
-  "pinned": false
+  "pinned": false,
+  "covers": 0,
+  "pages": 0
  },
  {
   "slug": "history-journal",
@@ -216,7 +240,9 @@ window.LR_PROJECTS = [
   "ph": 1,
   "added": "2026-12-20",
   "images": 6,
-  "pinned": false
+  "pinned": false,
+  "covers": 0,
+  "pages": 0
  },
  {
   "slug": "athletic-shreds",
@@ -231,7 +257,9 @@ window.LR_PROJECTS = [
   "ph": 2,
   "added": "2026-12-20",
   "images": 6,
-  "pinned": true
+  "pinned": true,
+  "covers": 0,
+  "pages": 0
  },
  {
   "slug": "imsety",
@@ -246,7 +274,9 @@ window.LR_PROJECTS = [
   "ph": 3,
   "added": "2026-12-20",
   "images": 6,
-  "pinned": true
+  "pinned": true,
+  "covers": 0,
+  "pages": 0
  },
  {
   "slug": "stacio",
@@ -261,7 +291,9 @@ window.LR_PROJECTS = [
   "ph": 1,
   "added": "2026-12-20",
   "images": 6,
-  "pinned": false
+  "pinned": false,
+  "covers": 0,
+  "pages": 0
  },
  {
   "slug": "tiktok-valentincza",
@@ -276,22 +308,26 @@ window.LR_PROJECTS = [
   "ph": 2,
   "added": "2026-12-20",
   "images": 6,
-  "pinned": false
+  "pinned": false,
+  "covers": 0,
+  "pages": 0
  },
  {
   "slug": "talent-scholarship",
-  "title": "Talent Scholarship",
-  "sub": "Istituto Marangoni, accepted",
+  "title": "The Impact of Armani",
+  "sub": "Talent Scholarship essay, accepted",
   "group": "other",
   "status": "done",
-  "year": "2025",
-  "kind": "Application",
-  "summary": "My application for the Istituto Marangoni Talent Scholarship. Accepted.",
-  "context": "Application",
+  "year": "Nov 2025",
+  "kind": "Essay",
+  "summary": "An analysis of the business and brand structure of Giorgio Armani, and how it shaped the fashion industry.",
+  "context": "Application, Istituto Marangoni Talent Scholarship (accepted)",
   "ph": 3,
   "added": "2026-12-20",
   "images": 6,
-  "pinned": false
+  "pinned": false,
+  "covers": 3,
+  "pages": 8
  },
  {
   "slug": "im-conscious",
@@ -306,7 +342,9 @@ window.LR_PROJECTS = [
   "ph": 1,
   "added": "2026-12-20",
   "images": 6,
-  "pinned": false
+  "pinned": false,
+  "covers": 0,
+  "pages": 0
  }
 ];
 window.LR_FEATURED = ["athletic-shreds", "imsety", "code-burberry-fw27"];
