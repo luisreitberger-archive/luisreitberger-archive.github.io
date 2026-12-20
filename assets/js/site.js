@@ -371,22 +371,23 @@
     var paintPage = function (n) {
       curPage = n;
       countEl.textContent = "Page " + n + " of " + total;
-      thumbsEl.forEach(function (b) { b.setAttribute("aria-current", b.getAttribute("data-page") === String(n) ? "true" : "false"); });
+      thumbsEl.forEach(function (b) { b.setAttribute("aria-current", b.getAttribute("data-pg") === String(n) ? "true" : "false"); });
     };
+    var pageTop = function (k) { return pagesEl[k].getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop; };
     var goPage = function (n) {
       n = Math.max(1, Math.min(total, n));
-      scroller.scrollTo({ top: pagesEl[n - 1].offsetTop - 18, behavior: reduceMotion ? "auto" : "smooth" });
+      scroller.scrollTo({ top: pageTop(n - 1) - 18, behavior: reduceMotion ? "auto" : "smooth" });
       paintPage(n);
     };
     scroller.addEventListener("scroll", function () {
       var mid = scroller.scrollTop + scroller.clientHeight / 3, n = 1;
-      pagesEl.forEach(function (p, k) { if (p.offsetTop <= mid) n = k + 1; });
+      pagesEl.forEach(function (p, k) { if (pageTop(k) <= mid) n = k + 1; });
       if (n !== curPage) paintPage(n);
     });
     docEl.addEventListener("click", function (e) {
       var b = e.target.closest("[data-doc]");
-      var t = e.target.closest("[data-page]");
-      if (t) { goPage(parseInt(t.getAttribute("data-page"), 10)); return; }
+      var t = e.target.closest("[data-pg]");
+      if (t) { goPage(parseInt(t.getAttribute("data-pg"), 10)); return; }
       if (!b) return;
       var a = b.getAttribute("data-doc");
       if (a === "prev") goPage(curPage - 1);
