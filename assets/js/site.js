@@ -430,45 +430,40 @@
     cvShow(1);
   }
 
-  /* ---------- video wall: silent previews in view, full video with sound on click ---------- */
-  var vw = document.querySelector(".vw");
-  if (vw) {
-    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var prevs = vw.querySelectorAll(".vw-prev");
-    if (!calm && "IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (en) {
-        en.forEach(function (x) {
-          var v = x.target;
-          if (x.isIntersecting) { if (!v.src) v.src = v.getAttribute("data-src"); var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
-          else v.pause();
-        });
-      }, { threshold: 0.4 });
-      prevs.forEach(function (v) { io.observe(v); });
-    }
-    var modal = document.createElement("div");
-    modal.className = "vw-modal"; modal.hidden = true;
-    modal.setAttribute("role", "dialog"); modal.setAttribute("aria-modal", "true");
-    modal.innerHTML = '<button class="btn vw-close" type="button">Close</button><video controls playsinline preload="metadata"></video>';
-    document.body.appendChild(modal);
-    var mv = modal.querySelector("video"), lastBtn = null;
-    var closeVideo = function () { mv.pause(); mv.removeAttribute("src"); mv.load(); modal.hidden = true; if (lastBtn) lastBtn.focus(); };
-    vw.addEventListener("click", function (e) {
-      var b = e.target.closest && e.target.closest(".vw-play");
-      if (!b) return;
-      lastBtn = b;
-      mv.poster = b.getAttribute("data-poster");
-      mv.src = b.getAttribute("data-video");
-      modal.setAttribute("aria-label", b.getAttribute("data-title"));
-      modal.hidden = false;
-      var pr = mv.play(); if (pr && pr.catch) pr.catch(function () {});
-      modal.querySelector(".vw-close").focus();
+  /* ---------- video viewer: one video at a time, plays only on Play ---------- */
+  var vd = document.querySelector(".vdoc");
+  if (vd) {
+    var clips = vd.querySelectorAll(".vdoc-clip"), vThumbs = vd.querySelectorAll(".doc-thumbs button");
+    var vCount = vd.querySelector(".doc-count"), vLink = vd.querySelector(".vdoc-link"), vI = 1, vN = clips.length;
+    var vShow = function (i) {
+      vI = (i - 1 + vN) % vN + 1;
+      clips.forEach(function (c, k) {
+        var on = k + 1 === vI;
+        if (!on) c.querySelector("video").pause();
+        c.hidden = !on;
+      });
+      vThumbs.forEach(function (t, k) { t.setAttribute("aria-current", k + 1 === vI ? "true" : "false"); });
+      vCount.textContent = "Video " + vI + " of " + vN;
+      var href = clips[vI - 1].getAttribute("data-link");
+      if (vLink) { vLink.hidden = !href; if (href) vLink.href = href; }
+    };
+    vd.addEventListener("click", function (e) {
+      var t = e.target.closest && e.target.closest("[data-vid], [data-vdoc]");
+      if (!t) return;
+      var act = t.getAttribute("data-vdoc");
+      if (t.hasAttribute("data-vid")) vShow(parseInt(t.getAttribute("data-vid"), 10));
+      else if (act === "prev") vShow(vI - 1);
+      else if (act === "next") vShow(vI + 1);
+      else if (act === "full") {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else if (vd.requestFullscreen) vd.requestFullscreen();
+      }
     });
-    modal.addEventListener("click", function (e) { if (e.target === modal || e.target.closest(".vw-close")) closeVideo(); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !modal.hidden) closeVideo(); });
+    vShow(1);
   }
 
   /* ---------- document viewer: pages, zoom, thumbnails, full screen ---------- */
-  var docEl = document.querySelector(".doc");
+  var docEl = document.querySelector(".doc:not(.vdoc)");
   if (docEl) {
     var scroller = docEl.querySelector(".doc-scroll"), pagesEl = docEl.querySelectorAll(".doc-page");
     var thumbsEl = docEl.querySelectorAll(".doc-thumbs button"), countEl = docEl.querySelector(".doc-count"), zoomEl = docEl.querySelector(".doc-zoom");
