@@ -430,6 +430,43 @@
     cvShow(1);
   }
 
+  /* ---------- video wall: silent previews in view, full video with sound on click ---------- */
+  var vw = document.querySelector(".vw");
+  if (vw) {
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var prevs = vw.querySelectorAll(".vw-prev");
+    if (!calm && "IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (en) {
+        en.forEach(function (x) {
+          var v = x.target;
+          if (x.isIntersecting) { if (!v.src) v.src = v.getAttribute("data-src"); var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+          else v.pause();
+        });
+      }, { threshold: 0.4 });
+      prevs.forEach(function (v) { io.observe(v); });
+    }
+    var modal = document.createElement("div");
+    modal.className = "vw-modal"; modal.hidden = true;
+    modal.setAttribute("role", "dialog"); modal.setAttribute("aria-modal", "true");
+    modal.innerHTML = '<button class="btn vw-close" type="button">Close</button><video controls playsinline preload="metadata"></video>';
+    document.body.appendChild(modal);
+    var mv = modal.querySelector("video"), lastBtn = null;
+    var closeVideo = function () { mv.pause(); mv.removeAttribute("src"); mv.load(); modal.hidden = true; if (lastBtn) lastBtn.focus(); };
+    vw.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest(".vw-play");
+      if (!b) return;
+      lastBtn = b;
+      mv.poster = b.getAttribute("data-poster");
+      mv.src = b.getAttribute("data-video");
+      modal.setAttribute("aria-label", b.getAttribute("data-title"));
+      modal.hidden = false;
+      var pr = mv.play(); if (pr && pr.catch) pr.catch(function () {});
+      modal.querySelector(".vw-close").focus();
+    });
+    modal.addEventListener("click", function (e) { if (e.target === modal || e.target.closest(".vw-close")) closeVideo(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !modal.hidden) closeVideo(); });
+  }
+
   /* ---------- document viewer: pages, zoom, thumbnails, full screen ---------- */
   var docEl = document.querySelector(".doc");
   if (docEl) {

@@ -306,10 +306,10 @@ window.LR_PROJECTS = [
   "summary": "Personal content on health, life optimization and entrepreneurship. 17k followers.",
   "context": "Personal",
   "ph": 2,
-  "added": "2026-12-20",
+  "added": "2026-12-20T23:40",
   "images": 6,
   "pinned": false,
-  "covers": 0,
+  "covers": 4,
   "pages": 0
  },
  {
