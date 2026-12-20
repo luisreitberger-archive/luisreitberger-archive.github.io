@@ -386,10 +386,10 @@ html.lr-intro body > *:not(.loader) { opacity: 0; }
 .loader-card { width: 260px; text-align: center; }
 .loader-mark { font-family: var(--display); font-size: 56px; line-height: 1; letter-spacing: -0.05em; }
 .loader-name { font-family: var(--display); font-size: 22px; letter-spacing: -0.03em; color: #8a8a8a; margin-top: 2px; }
-.loader-track { height: 12px; margin-top: 16px; border: 1px solid #7d7d7d; border-radius: 6px; background: linear-gradient(180deg, #d9d9d9, #f6f6f6); overflow: hidden; }
+.loader-track { height: 12px; margin-top: 16px; border: 1px solid #c43d00; border-radius: 6px; background: linear-gradient(180deg, #d9d9d9, #f6f6f6); overflow: hidden; }
 .loader-fill {
   height: 100%; width: 100%; transform-origin: left;
-  background: repeating-linear-gradient(-45deg, rgba(255,255,255,0.35) 0 6px, transparent 6px 12px), var(--aqua-blue);
+  background: repeating-linear-gradient(-45deg, rgba(255,255,255,0.22) 0 6px, transparent 6px 12px), linear-gradient(180deg, #ffd2b3 0%, #ff9a55 42%, #ff4f00 52%, #ff6a1f 80%, #ffa66b 100%);
   animation: fill .75s cubic-bezier(.25,.1,.25,1) both;
 }
 @keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
