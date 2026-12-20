@@ -426,12 +426,12 @@ html.lr-intro body > *:not(.loader) { opacity: 0; }
 }
 
 /* ---------- cover: one central image, one word ---------- */
-.cover { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 12px; padding: 18px 0 6px; }
-.cover-img img { width: 100%; height: auto; }
-.cover-text { text-align: center; }
-.cover-title { font-size: clamp(72px, 12vw, 132px); letter-spacing: -0.05em; line-height: 0.85; }
-.cover-name { font-size: clamp(34px, 5vw, 54px); line-height: 0.95; margin-top: 14px; color: #8a8a8a; }
-@media (max-width: 560px) {
-  .cover { grid-template-columns: 1fr; }
-  .cover-text { order: -1; }
+.cover { display: grid; grid-template-columns: 1fr minmax(0, 1.3fr) 1fr; align-items: center; gap: 8px; padding: 20px 0 8px; }
+.cover-img img { display: block; width: 100%; height: auto; }
+.cover-title { text-align: right; font-size: clamp(48px, 7.4vw, 84px); letter-spacing: -0.045em; line-height: 0.9; }
+.cover-name { text-align: left; font-size: clamp(30px, 4.6vw, 52px); line-height: 0.95; color: #8a8a8a; margin: 0; }
+@media (max-width: 640px) {
+  .cover { grid-template-columns: 1fr 1fr; }
+  .cover-img { grid-column: 1 / -1; order: 3; }
+}
 }
