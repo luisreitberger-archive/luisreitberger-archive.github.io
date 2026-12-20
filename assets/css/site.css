@@ -565,3 +565,18 @@ html.lr-intro body > *:not(.loader) { opacity: 0; }
 .vdoc-clip video { flex: 1; min-height: 0; height: 100%; max-width: 100%; aspect-ratio: 9 / 16; background: #000; box-shadow: 0 4px 14px rgba(0,0,0,0.35); }
 .vdoc-clip figcaption { display: flex; flex-direction: column; align-items: center; gap: 2px; color: #fff; font-size: 12px; text-align: center; text-shadow: 0 1px 2px rgba(0,0,0,0.35); }
 .vdoc-clip figcaption span { font-size: 11px; opacity: 0.85; }
+/* custom video controls in the site's Aqua style */
+.vp { position: relative; flex: 1; min-height: 0; height: 100%; aspect-ratio: 9 / 16; max-width: 100%; box-shadow: 0 4px 14px rgba(0,0,0,0.35); background: #000; }
+.vp video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; box-shadow: none; cursor: pointer; }
+.vp-big { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; padding: 0; border-radius: 50%; border: 1px solid #c43d00; background: var(--aqua-blue); color: #3d1200; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -3px 6px rgba(255,255,255,0.45), 0 3px 10px rgba(0,0,0,0.45); cursor: pointer; transition: transform .12s ease; }
+.vp-big:hover { transform: scale(1.06); background: var(--aqua-blue-hover); }
+.vp-big svg { margin-left: 4px; }
+.vp.is-playing .vp-big { display: none; }
+.vp-bar { position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; align-items: center; gap: 6px; padding: 5px 7px; border-radius: 12px; border: 1px solid #8c8c8c; background: linear-gradient(180deg, rgba(250,250,250,0.94), rgba(214,214,214,0.94)); box-shadow: inset 0 1px 0 #fff, 0 2px 6px rgba(0,0,0,0.3); transition: opacity .2s ease; }
+.vp.is-playing:not(:hover):not(:focus-within) .vp-bar { opacity: 0; }
+.vp-bar .btn { height: 20px; min-width: 0; padding: 0 7px; }
+.vp-bar .btn svg { display: block; }
+.vp-time { font-size: 10px; color: #333; min-width: 70px; text-align: center; font-variant-numeric: tabular-nums; }
+.vp-track { position: relative; flex: 1; height: 10px; border: 1px solid #8c8c8c; border-radius: 5px; background: linear-gradient(180deg, #d9d9d9, #f6f6f6); cursor: pointer; overflow: hidden; }
+.vp-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(180deg, #ffd2b3 0%, #ff9a55 42%, #ff4f00 52%, #ff6a1f 80%, #ffa66b 100%); }
+.vdoc:fullscreen .vp { height: 100%; }

@@ -459,6 +459,72 @@
         else if (vd.requestFullscreen) vd.requestFullscreen();
       }
     });
+    /* site-styled controls instead of the browser's */
+    var IC = {
+      play: '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z" fill="currentColor"/></svg>',
+      pause: '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg>',
+      sound: '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+      mute: '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path d="M11 6l4 4M15 6l-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+      full: '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
+      big: '<svg viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z" fill="currentColor"/></svg>'
+    };
+    var mmss = function (t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
+    clips.forEach(function (c) {
+      var v = c.querySelector("video");
+      v.removeAttribute("controls");
+      var wrap = document.createElement("div");
+      wrap.className = "vp";
+      v.parentNode.insertBefore(wrap, v);
+      wrap.appendChild(v);
+      wrap.insertAdjacentHTML("beforeend",
+        '<button class="vp-big" type="button" aria-label="Play">' + IC.big + '</button>' +
+        '<div class="vp-bar"><button class="btn vp-pp" type="button" aria-label="Play">' + IC.play + '</button>' +
+        '<span class="vp-time">0:00 / ' + (c.querySelector("figcaption span").textContent.split("\u00b7").pop().trim()) + '</span>' +
+        '<span class="vp-track" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><span class="vp-fill"></span></span>' +
+        '<button class="btn vp-mute" type="button" aria-label="Mute">' + IC.sound + '</button>' +
+        '<button class="btn vp-full" type="button" aria-label="Full screen">' + IC.full + '</button></div>');
+      var pp = wrap.querySelector(".vp-pp"), big = wrap.querySelector(".vp-big"), fill = wrap.querySelector(".vp-fill"),
+          track = wrap.querySelector(".vp-track"), time = wrap.querySelector(".vp-time"), mute = wrap.querySelector(".vp-mute");
+      var toggle = function () { if (v.paused) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else v.pause(); };
+      var paint = function () {
+        var on = !v.paused;
+        wrap.classList.toggle("is-playing", on);
+        pp.innerHTML = on ? IC.pause : IC.play;
+        pp.setAttribute("aria-label", on ? "Pause" : "Play");
+      };
+      var tick = function () {
+        var d = v.duration || 0, p = d ? v.currentTime / d * 100 : 0;
+        fill.style.width = p + "%";
+        track.setAttribute("aria-valuenow", Math.round(p));
+        if (d) time.textContent = mmss(v.currentTime) + " / " + mmss(d);
+      };
+      big.addEventListener("click", toggle);
+      pp.addEventListener("click", toggle);
+      v.addEventListener("click", toggle);
+      v.addEventListener("play", paint); v.addEventListener("pause", paint); v.addEventListener("ended", paint);
+      v.addEventListener("timeupdate", tick); v.addEventListener("loadedmetadata", tick);
+      var seek = function (e) {
+        var r = track.getBoundingClientRect(), x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+        if (v.duration) { v.currentTime = x * v.duration; tick(); }
+        else { v.preload = "metadata"; v.addEventListener("loadedmetadata", function once() { v.removeEventListener("loadedmetadata", once); v.currentTime = x * v.duration; tick(); }); v.load(); }
+      };
+      track.addEventListener("click", seek);
+      track.addEventListener("keydown", function (e) {
+        if (!v.duration) return;
+        if (e.key === "ArrowRight") { v.currentTime = Math.min(v.duration, v.currentTime + 5); e.preventDefault(); }
+        if (e.key === "ArrowLeft") { v.currentTime = Math.max(0, v.currentTime - 5); e.preventDefault(); }
+      });
+      mute.addEventListener("click", function () {
+        v.muted = !v.muted;
+        mute.innerHTML = v.muted ? IC.mute : IC.sound;
+        mute.setAttribute("aria-label", v.muted ? "Unmute" : "Mute");
+      });
+      wrap.querySelector(".vp-full").addEventListener("click", function () {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else if (wrap.requestFullscreen) wrap.requestFullscreen();
+        else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+      });
+    });
     vShow(1);
   }
 
