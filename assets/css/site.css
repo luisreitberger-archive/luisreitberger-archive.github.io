@@ -40,8 +40,8 @@
   /* Aqua materials */
   --aqua-grey: linear-gradient(180deg, #fdfdfd 0%, #f1f1f1 45%, #dcdcdc 50%, #e9e9e9 100%);
   --aqua-grey-hover: linear-gradient(180deg, #ffffff 0%, #f7f7f7 45%, #e6e6e6 50%, #f2f2f2 100%);
-  --aqua-blue: linear-gradient(180deg, #e3f1ff 0%, #a9d0fb 45%, #6aa6ec 50%, #8fc3fb 80%, #c6e3ff 100%);
-  --aqua-blue-hover: linear-gradient(180deg, #eef7ff 0%, #b9daff 45%, #7cb3f2 50%, #a0cdff 80%, #d2e9ff 100%);
+  --aqua-blue: linear-gradient(180deg, #ffe9dc 0%, #ffad80 45%, #ff4f00 50%, #ff7a3a 80%, #ffc6a3 100%);
+  --aqua-blue-hover: linear-gradient(180deg, #fff1e8 0%, #ffbd96 45%, #ff6214 50%, #ff8d52 80%, #ffd4b8 100%);
 }
 
 * { box-sizing: border-box; }
@@ -57,7 +57,7 @@ body {
 img { max-width: 100%; display: block; }
 a { color: var(--link); text-decoration: underline; }
 a:hover { color: #0b2a99; }
-:focus-visible { outline: 2px solid #6aa6ec; outline-offset: 2px; }
+:focus-visible { outline: 2px solid #ff4f00; outline-offset: 2px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip { position: absolute; left: 8px; top: -40px; z-index: 100; background: #000; color: #fff; padding: 6px 10px; }
 .skip:focus { top: 8px; }
@@ -237,28 +237,28 @@ main { max-width: var(--page); margin: 0 auto; padding: 24px 16px 0; }
 /* the blue gel pill, for the one main action */
 .btn--gel {
   height: 34px; padding: 0 22px; border-radius: 17px;
-  border-color: #3e6fb3;
+  border-color: #c43d00;
   background: var(--aqua-blue);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -3px 6px rgba(255,255,255,0.45), 0 2px 4px rgba(20,60,120,0.35);
-  color: #0d2450; font-size: 15px; letter-spacing: -0.01em;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -3px 6px rgba(255,255,255,0.45), 0 2px 4px rgba(160,50,0,0.35);
+  color: #3d1200; font-size: 15px; letter-spacing: -0.01em;
 }
-.btn--gel:hover { color: #0d2450; background: var(--aqua-blue-hover); }
+.btn--gel:hover { color: #3d1200; background: var(--aqua-blue-hover); }
 
 /* Aqua segmented bar (like the blue section bars on product pages) */
 .seg {
   display: inline-flex; max-width: 100%; overflow-x: auto; scrollbar-width: none;
-  border: 1px solid #3e6fb3; border-radius: 7px;
+  border: 1px solid #c43d00; border-radius: 7px;
   background: var(--aqua-blue);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 1px 2px rgba(0,0,0,0.2);
 }
 .seg a, .seg button {
-  border: 0; background: none; font: inherit; font-size: 12px; color: #0d2450; cursor: pointer;
+  border: 0; background: none; font: inherit; font-size: 12px; color: #3d1200; cursor: pointer;
   padding: 3px 0; width: 122px; text-align: center; text-decoration: none; white-space: nowrap;
-  border-left: 1px solid rgba(30,70,140,0.45);
+  border-left: 1px solid rgba(150,45,0,0.45);
 }
 .seg > :first-child { border-left: 0; }
 .seg a:hover, .seg button:hover { text-decoration: underline; }
-.seg [aria-current="true"], .seg [aria-pressed="true"] { background: linear-gradient(180deg, rgba(20,60,140,0.18), rgba(20,60,140,0.05)); font-weight: bold; }
+.seg [aria-current="true"], .seg [aria-pressed="true"] { background: linear-gradient(180deg, rgba(140,40,0,0.2), rgba(140,40,0,0.06)); font-weight: bold; }
 
 /* ---------- search ---------- */
 .search { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 22px; }
@@ -287,7 +287,7 @@ main { max-width: var(--page); margin: 0 auto; padding: 24px 16px 0; }
 }
 .badge b { display: flex; align-items: center; justify-content: center; background: linear-gradient(180deg, #4a4a4a, #111); color: #fff; font-family: var(--display); font-size: 15px; font-weight: 400; }
 .badge span { display: flex; flex-direction: column; justify-content: center; padding: 0 4px; }
-.badge--blue b { background: var(--aqua-blue); color: #0d2450; }
+.badge--blue b { background: var(--aqua-blue); color: #3d1200; }
 a.badge:hover { color: #000; border-color: #000; }
 .sound { margin-top: 12px; background: none; border: 0; font: inherit; font-size: 10px; color: #888; cursor: pointer; padding: 4px; }
 .sound:hover { color: #000; text-decoration: underline; }
@@ -334,7 +334,7 @@ a.badge:hover { color: #000; border-color: #000; }
 .viewer-caption { padding: 6px 8px; color: #666; border-top: 1px solid var(--box-line); }
 .thumbs { display: flex; gap: 6px; padding: 0 8px 8px; overflow-x: auto; }
 .thumbs button { flex: 0 0 auto; width: 60px; height: 40px; padding: 0; border: 1px solid #c4c4c4; background: #fff; cursor: pointer; }
-.thumbs button[aria-current="true"] { border: 2px solid #3e6fb3; }
+.thumbs button[aria-current="true"] { border: 2px solid #c43d00; }
 .thumbs img { width: 100%; height: 100%; object-fit: contain; }
 .pager { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 22px; }
 
