@@ -250,13 +250,13 @@
   if (cards) {
     cards.innerHTML = homeOrder.slice(0, 4).map(function (p) {
       return '<a class="box card" href="' + href(p) + '"><span class="title" data-pk="' + p.slug + '.title">' + esc(p.title) + "</span>" +
-        '<div class="body"><p data-pk="' + p.slug + '.summary">' + esc(p.summary) + '</p>' + thumb(p, 2) + '</div></a>';
+        '<div class="body"><p class="oneline" data-pk="' + p.slug + '.sub">' + esc(p.sub) + '</p>' + thumb(p, 2) + '</div></a>';
     }).join("");
   }
   var list = document.getElementById("project-list");
   if (list) {
     list.innerHTML = homeOrder.slice(4, 9).map(function (p) {
-      return '<p class="entry"><a href="' + href(p) + '">' + esc(p.title) + "</a>" + pinMark(p) + '. <span data-pk="' + p.slug + '.summary">' + esc(p.summary) + "</span></p>";
+      return '<p class="entry oneline"><a href="' + href(p) + '">' + esc(p.title) + "</a>" + pinMark(p) + '. <span data-pk="' + p.slug + '.sub">' + esc(p.sub) + "</span></p>";
     }).join("");
   }
   var dl = document.getElementById("latest-rows");
