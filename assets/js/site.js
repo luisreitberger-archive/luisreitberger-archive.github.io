@@ -112,40 +112,95 @@
     if (a) { e.preventDefault(); loadAdmin(true); }
   });
 
-  /* ---------- sound (off by default, remembered) ---------- */
+  /* ---------- sound: small synthesized UI sounds (on by default, remembered) ---------- */
   var soundBtn = document.querySelector(".sound");
-  var audio = null;
-  var soundOn = false;
-  try { soundOn = localStorage.getItem("lr-sound") === "on"; } catch (e) {}
+  var audio = null, noiseBuf = null;
+  var soundOn = true;
+  try { soundOn = localStorage.getItem("lr-sound") !== "off"; } catch (e) {}
   function paintSound() {
     if (!soundBtn) return;
     soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
     soundBtn.textContent = "Sound: " + (soundOn ? "On" : "Off");
   }
-  function click(freq) {
-    if (!soundOn) return;
-    try {
-      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-      var o = audio.createOscillator(), g = audio.createGain();
-      o.type = "sine"; o.frequency.value = freq || 1800;
-      g.gain.setValueAtTime(0.06, audio.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 0.06);
-      o.connect(g); g.connect(audio.destination);
-      o.start(); o.stop(audio.currentTime + 0.07);
-    } catch (e) {}
+  function ctx() {
+    if (!audio) {
+      audio = new (window.AudioContext || window.webkitAudioContext)();
+      var len = Math.floor(audio.sampleRate * 0.4);
+      noiseBuf = audio.createBuffer(1, len, audio.sampleRate);
+      var d = noiseBuf.getChannelData(0);
+      for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (audio.state === "suspended") audio.resume();
+    return audio;
   }
+  function out(ac, vol) { var g = ac.createGain(); g.gain.value = vol; g.connect(ac.destination); return g; }
+  function tone(ac, dest, type, f0, f1, t, dur, peak) {
+    var o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.setValueAtTime(f0, t);
+    if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(peak, t + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(dest); o.start(t); o.stop(t + dur + 0.02);
+  }
+  function noise(ac, dest, t, dur, ftype, f0, f1, q, peak) {
+    var n = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    n.buffer = noiseBuf; f.type = ftype; f.Q.value = q;
+    f.frequency.setValueAtTime(f0, t);
+    if (f1 !== f0) f.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(peak, t + Math.min(0.02, dur / 3));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    n.connect(f); f.connect(g); g.connect(dest); n.start(t); n.stop(t + dur + 0.02);
+  }
+  var SOUNDS = {
+    /* plastic tab "tock": a filtered click with a short wooden body */
+    tab: function (ac, o, t) { noise(ac, o, t, 0.025, "bandpass", 3200, 3200, 1.2, 0.5); tone(ac, o, "triangle", 420, 260, t, 0.06, 0.35); },
+    /* light tick for links and the sub-navigation */
+    link: function (ac, o, t) { noise(ac, o, t, 0.018, "highpass", 4500, 4500, 0.7, 0.35); tone(ac, o, "sine", 1900, 1500, t, 0.03, 0.12); },
+    /* gel button: a soft, round bubble pop */
+    gel: function (ac, o, t) { tone(ac, o, "sine", 980, 420, t, 0.09, 0.42); noise(ac, o, t, 0.02, "bandpass", 2400, 2400, 2, 0.2); },
+    /* slide change: a short paper swish */
+    swish: function (ac, o, t) { noise(ac, o, t, 0.16, "bandpass", 900, 4200, 0.9, 0.35); },
+    /* fold open / close: two rising or falling notes */
+    open: function (ac, o, t) { tone(ac, o, "sine", 660, 660, t, 0.07, 0.22); tone(ac, o, "sine", 990, 990, t + 0.055, 0.09, 0.2); },
+    close: function (ac, o, t) { tone(ac, o, "sine", 990, 990, t, 0.07, 0.2); tone(ac, o, "sine", 660, 660, t + 0.055, 0.09, 0.2); },
+    /* sound switched on: a small chime */
+    chime: function (ac, o, t) { tone(ac, o, "sine", 1046, 1046, t, 0.35, 0.22); tone(ac, o, "sine", 1568, 1568, t + 0.07, 0.4, 0.16); tone(ac, o, "sine", 2093, 2093, t + 0.07, 0.25, 0.05); }
+  };
+  function play(name) {
+    if (!soundOn || !SOUNDS[name]) return;
+    try { var ac = ctx(); SOUNDS[name](ac, out(ac, 0.5), ac.currentTime + 0.005); } catch (e) {}
+  }
+  window.LR_SOUND = play;
   if (soundBtn) {
     paintSound();
     soundBtn.addEventListener("click", function () {
       soundOn = !soundOn;
       try { localStorage.setItem("lr-sound", soundOn ? "on" : "off"); } catch (e) {}
       paintSound();
-      click(1200);
+      play("chime");
     });
   }
+  function soundFor(el) {
+    if (!el || el.classList.contains("sound")) return null;
+    if (el.matches(".tab")) return "tab";
+    if (el.matches(".cv-arrow, .cv-dots button, [data-cv]")) return "swish";
+    if (el.matches(".btn--gel")) return "gel";
+    if (el.matches("summary")) return el.parentNode && el.parentNode.open ? "close" : "open";
+    if (el.matches(".btn, button")) return "gel";
+    return "link";
+  }
+  var SEL = ".tab, a[href], button, summary, [role=button]";
+  /* pointerdown, so the sound starts before a link opens the next page */
+  document.addEventListener("pointerdown", function (e) {
+    if (e.button !== 0) return;
+    play(soundFor(e.target.closest && e.target.closest(SEL)));
+  });
+  /* keyboard activation (Enter / Space) arrives as a click with no pointer */
   document.addEventListener("click", function (e) {
-    var el = e.target.closest && e.target.closest(".tab, .btn, .seg a, .seg button, .thumbs button");
-    if (el) click();
+    if (e.detail !== 0) return;
+    play(soundFor(e.target.closest && e.target.closest(SEL)));
   });
 
   /* ---------- loader: first visit only, under 1 s ---------- */
@@ -362,15 +417,15 @@
     cv.querySelector(".cv-next").addEventListener("click", function () { cvShow(cvI + 1); });
     dotsEl.forEach(function (d) { d.addEventListener("click", function () { cvShow(parseInt(d.getAttribute("data-go"), 10)); }); });
     cv.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowLeft") { cvShow(cvI - 1); e.preventDefault(); }
-      if (e.key === "ArrowRight") { cvShow(cvI + 1); e.preventDefault(); }
+      if (e.key === "ArrowLeft") { cvShow(cvI - 1); play("swish"); e.preventDefault(); }
+      if (e.key === "ArrowRight") { cvShow(cvI + 1); play("swish"); e.preventDefault(); }
     });
     var tx = null;
     cv.addEventListener("touchstart", function (e) { tx = e.touches[0].clientX; }, { passive: true });
     cv.addEventListener("touchend", function (e) {
       if (tx === null) return;
       var dx = e.changedTouches[0].clientX - tx; tx = null;
-      if (Math.abs(dx) > 40) cvShow(cvI + (dx < 0 ? 1 : -1));
+      if (Math.abs(dx) > 40) { cvShow(cvI + (dx < 0 ? 1 : -1)); play("swish"); }
     });
     cvShow(1);
   }
