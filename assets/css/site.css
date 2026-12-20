@@ -48,7 +48,7 @@
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--paper) linear-gradient(180deg, #ffe2cf 0px, #fff1e7 120px, #ffffff 340px) no-repeat;
+  background: var(--paper);
   color: var(--text);
   font-family: var(--body);
   font-size: 11px;
@@ -64,7 +64,7 @@ a:hover { color: #0b2a99; }
 [hidden] { display: none !important; }
 
 /* ---------- header: Aqua tabs on pinstripes, sub-navigation row ---------- */
-.site-header { background: transparent; }
+.site-header { background: linear-gradient(180deg, #fff0e6 0%, #fff7f1 70%, #fffaf7 100%); }
 .tabbar {
   max-width: var(--wide);
   margin: 0 auto;
