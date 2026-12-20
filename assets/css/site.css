@@ -445,3 +445,46 @@ html.lr-intro body > *:not(.loader) { opacity: 0; }
 .tile.is-ongoing { opacity: 0.42; filter: grayscale(1); cursor: default; }
 .tile.is-ongoing p { color: #ff4f00; }
 .table tr.is-ongoing td { color: #9a9a9e; }
+
+/* ---------- About: timeline with expandable entries ---------- */
+.about-bio { margin: 0 0 22px; max-width: 58ch; font-size: 12px; line-height: 1.5; }
+.portrait-meta { margin: 0; padding: 0 10px 10px; text-align: center; font-size: 11px; color: #6e6e73; }
+.about-sec { border-top: 1px solid var(--box-line); padding: 12px 0 6px; scroll-margin-top: 16px; }
+.about-sec-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.about-sec h2 { margin: 0; }
+.tl-toggle { font-size: 11px; }
+.tl { list-style: none; margin: 0; padding: 0; position: relative; }
+.tl::before { content: ""; position: absolute; left: 47px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(180deg, #ff7a33, #ffd6bd); border-radius: 2px; }
+.tl-item { display: grid; grid-template-columns: 40px 1fr; gap: 0 22px; position: relative; padding-bottom: 10px; }
+.tl-item::before { content: ""; position: absolute; left: 42px; top: 4px; width: 10px; height: 10px; border-radius: 50%; border: 1px solid #c43d00;
+  background: radial-gradient(circle at 35% 30%, #fff6f0 0%, #ffc29f 45%, #ff7a33 55%, #ffa872 100%); box-shadow: 0 0 0 3px #fff; }
+.tl-when { font-family: var(--display); font-size: 17px; line-height: 1; letter-spacing: -0.02em; text-align: right; padding-right: 2px; color: #1d1d1f; }
+.tl details { border: 1px solid var(--box-line); border-radius: 8px; background: #fff; }
+.tl details[open] { box-shadow: 0 2px 4px -2px rgba(0,0,0,0.2); }
+.tl summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 1px 10px; padding: 6px 10px 6px 26px; position: relative; border-radius: 8px;
+  background: linear-gradient(180deg, #fdfdfd 0%, #f1f1f1 45%, #e6e6e6 50%, #f0f0f0 100%); }
+.tl summary::-webkit-details-marker { display: none; }
+.tl summary::before { content: "\25B6"; position: absolute; left: 10px; top: 8px; font-size: 8px; color: #5b6b9b; transition: transform .15s; }
+.tl details[open] summary { border-radius: 8px 8px 0 0; border-bottom: 1px solid var(--box-line); }
+.tl details[open] summary::before { transform: rotate(90deg); }
+.tl-title { font-weight: bold; font-size: 12px; }
+.tl-org { grid-column: 1; font-size: 11px; color: #6e6e73; }
+.tl-kind { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 9px; text-transform: uppercase; letter-spacing: 0.06em; color: #c43d00; border: 1px solid #ffc29f; border-radius: 9px; padding: 1px 7px; background: #fff6f0; }
+.tl-body { padding: 8px 12px 10px; font-size: 11px; line-height: 1.5; }
+.tl-body p { margin: 0 0 6px; }
+.tl-body ul { margin: 0 0 6px; padding-left: 16px; }
+.tl-skills { color: #6e6e73; font-style: italic; }
+.fold > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "\25B6"; font-size: 8px; color: #5b6b9b; transition: transform .15s; }
+.fold[open] > summary::before { transform: rotate(90deg); }
+.fold > summary + * { margin-top: 10px; }
+.fold p { font-size: 11px; line-height: 1.5; margin: 0 0 8px; }
+.skill-list { display: grid; grid-template-columns: 160px 1fr; gap: 3px 12px; margin: 10px 0 8px; font-size: 11px; }
+.skill-list dt { font-weight: bold; }
+.skill-list dd { margin: 0; color: #6e6e73; }
+@media (max-width: 560px) { .tl-item { grid-template-columns: 34px 1fr; gap: 0 18px; } .tl::before { left: 41px; } .tl-item::before { left: 36px; } }
+.pin { display: inline-block; margin-left: 6px; vertical-align: 2px; font-family: var(--body); font-size: 8px; font-weight: bold; letter-spacing: 0.06em; text-transform: uppercase; color: #3d1200; padding: 1px 6px; border: 1px solid #c43d00; border-radius: 8px;
+  background: linear-gradient(180deg, #fff2ea 0%, #ffc29f 45%, #ff7a33 50%, #ff9a5e 80%, #ffd6bd 100%); }
+.tile .title .pin { vertical-align: 6px; }
+.tile-group--pinned { background: #fffaf6; }

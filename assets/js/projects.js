@@ -35,7 +35,8 @@ window.LR_PROJECTS = [
   "context": "University, Istituto Marangoni",
   "ph": 1,
   "added": "2026-12-20",
-  "images": 6
+  "images": 6,
+  "pinned": false
  },
  {
   "slug": "return-to-cliveden",
@@ -49,7 +50,8 @@ window.LR_PROJECTS = [
   "context": "University, Istituto Marangoni",
   "ph": 2,
   "added": "2026-12-20",
-  "images": 6
+  "images": 6,
+  "pinned": false
  },
  {
   "slug": "community-mansion",
@@ -63,7 +65,8 @@ window.LR_PROJECTS = [
   "context": "University, Istituto Marangoni",
   "ph": 3,
   "added": "2026-12-20",
-  "images": 6
+  "images": 6,
+  "pinned": false
  },
  {
   "slug": "burberry-ss27-merchandising",
@@ -77,35 +80,8 @@ window.LR_PROJECTS = [
   "context": "University, Istituto Marangoni",
   "ph": 1,
   "added": "2026-12-20",
-  "images": 6
- },
- {
-  "slug": "burberry-brand-analysis",
-  "title": "Burberry Brand Analysis",
-  "sub": "Brand Strategy",
-  "group": "year-1",
-  "status": "done",
-  "year": "2026",
-  "kind": "Brand Analysis",
-  "summary": "An analysis of the Burberry brand.",
-  "context": "University, Istituto Marangoni",
-  "ph": 2,
-  "added": "2026-12-20",
-  "images": 6
- },
- {
-  "slug": "textile-research-book",
-  "title": "Textile Research Book",
-  "sub": "Material Science",
-  "group": "year-1",
-  "status": "done",
-  "year": "2026",
-  "kind": "Research",
-  "summary": "A research book on textiles and materials.",
-  "context": "University, Istituto Marangoni",
-  "ph": 3,
-  "added": "2026-12-20",
-  "images": 6
+  "images": 6,
+  "pinned": false
  },
  {
   "slug": "catalyst",
@@ -119,7 +95,38 @@ window.LR_PROJECTS = [
   "context": "University, Istituto Marangoni",
   "ph": 1,
   "added": "2026-12-20",
-  "images": 6
+  "images": 6,
+  "pinned": false
+ },
+ {
+  "slug": "textile-research-book",
+  "title": "Textile Research Book",
+  "sub": "Material Science",
+  "group": "year-1",
+  "status": "done",
+  "year": "2026",
+  "kind": "Research",
+  "summary": "A research book on textiles and materials.",
+  "context": "University, Istituto Marangoni",
+  "ph": 3,
+  "added": "2026-12-20",
+  "images": 6,
+  "pinned": false
+ },
+ {
+  "slug": "burberry-brand-analysis",
+  "title": "Burberry Brand Analysis",
+  "sub": "Brand Strategy",
+  "group": "year-1",
+  "status": "done",
+  "year": "2026",
+  "kind": "Brand Analysis",
+  "summary": "An analysis of the Burberry brand.",
+  "context": "University, Istituto Marangoni",
+  "ph": 2,
+  "added": "2026-12-20",
+  "images": 6,
+  "pinned": false
  },
  {
   "slug": "off-white-36",
@@ -133,7 +140,8 @@ window.LR_PROJECTS = [
   "context": "University, Istituto Marangoni",
   "ph": 2,
   "added": "2026-12-20",
-  "images": 6
+  "images": 6,
+  "pinned": false
  },
  {
   "slug": "bottega-veneta-analysis",
@@ -147,7 +155,8 @@ window.LR_PROJECTS = [
   "context": "University, Istituto Marangoni",
   "ph": 3,
   "added": "2026-12-20",
-  "images": 6
+  "images": 6,
+  "pinned": false
  },
  {
   "slug": "frosted-translucency",
@@ -161,7 +170,8 @@ window.LR_PROJECTS = [
   "context": "University, Istituto Marangoni",
   "ph": 1,
   "added": "2026-12-20",
-  "images": 6
+  "images": 6,
+  "pinned": false
  },
  {
   "slug": "streetwear-industry-analysis",
@@ -175,7 +185,8 @@ window.LR_PROJECTS = [
   "context": "University, Istituto Marangoni",
   "ph": 2,
   "added": "2026-12-20",
-  "images": 6
+  "images": 6,
+  "pinned": false
  },
  {
   "slug": "strategy",
@@ -189,7 +200,8 @@ window.LR_PROJECTS = [
   "context": "University, Istituto Marangoni",
   "ph": 3,
   "added": "2026-12-20",
-  "images": 6
+  "images": 6,
+  "pinned": false
  },
  {
   "slug": "history-journal",
@@ -203,7 +215,8 @@ window.LR_PROJECTS = [
   "context": "University, Istituto Marangoni",
   "ph": 1,
   "added": "2026-12-20",
-  "images": 6
+  "images": 6,
+  "pinned": false
  },
  {
   "slug": "athletic-shreds",
@@ -217,7 +230,8 @@ window.LR_PROJECTS = [
   "context": "Personal / freelance",
   "ph": 2,
   "added": "2026-12-20",
-  "images": 6
+  "images": 6,
+  "pinned": true
  },
  {
   "slug": "imsety",
@@ -225,13 +239,14 @@ window.LR_PROJECTS = [
   "sub": "Streetwear Brand",
   "group": "personal",
   "status": "done",
-  "year": "2022–2023",
+  "year": "2022–2025",
   "kind": "Brand",
   "summary": "My own streetwear brand, founded at 18. 100+ pieces and full creative direction.",
   "context": "Personal",
   "ph": 3,
   "added": "2026-12-20",
-  "images": 6
+  "images": 6,
+  "pinned": true
  },
  {
   "slug": "stacio",
@@ -239,13 +254,14 @@ window.LR_PROJECTS = [
   "sub": "Custom Streetwear Brand",
   "group": "personal",
   "status": "done",
-  "year": "2024",
+  "year": "2024–2025",
   "kind": "Brand",
   "summary": "A custom streetwear brand.",
   "context": "Personal",
   "ph": 1,
   "added": "2026-12-20",
-  "images": 6
+  "images": 6,
+  "pinned": false
  },
  {
   "slug": "tiktok-valentincza",
@@ -259,7 +275,8 @@ window.LR_PROJECTS = [
   "context": "Personal",
   "ph": 2,
   "added": "2026-12-20",
-  "images": 6
+  "images": 6,
+  "pinned": false
  },
  {
   "slug": "talent-scholarship",
@@ -273,7 +290,8 @@ window.LR_PROJECTS = [
   "context": "Application",
   "ph": 3,
   "added": "2026-12-20",
-  "images": 6
+  "images": 6,
+  "pinned": false
  },
  {
   "slug": "im-conscious",
@@ -287,8 +305,9 @@ window.LR_PROJECTS = [
   "context": "Other",
   "ph": 1,
   "added": "2026-12-20",
-  "images": 6
+  "images": 6,
+  "pinned": false
  }
 ];
-window.LR_FEATURED = ["code-burberry-fw27", "athletic-shreds", "community-mansion"];
+window.LR_FEATURED = ["athletic-shreds", "imsety", "code-burberry-fw27"];
 window.LR_UPDATED = "2026-12-20";

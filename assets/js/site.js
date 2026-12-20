@@ -7,6 +7,9 @@
   var sub = doc.getAttribute("data-sub") || "";
   var projects = window.LR_PROJECTS || [];
   var groups = window.LR_GROUPS || [];
+  var pinnedFirst = function (list) { return list.filter(function (p) { return p.pinned; }).concat(list.filter(function (p) { return !p.pinned; })); };
+  projects = pinnedFirst(projects);
+  var pinMark = function (p) { return p.pinned ? '<span class="pin" title="Pinned">Pinned</span>' : ""; };
   var finished = projects.filter(function (p) { return p.status !== "ongoing"; });
   var featured = (window.LR_FEATURED || []).map(function (s) { return projects.filter(function (p) { return p.slug === s; })[0]; }).filter(Boolean);
   function groupName(id) { var g = groups.filter(function (x) { return x.id === id; })[0]; return g ? g.name : ""; }
@@ -29,7 +32,7 @@
 
   /* ---------- header: tabs + sub-navigation ---------- */
   var tabs = [
-    ["index", "LR", "index.html"],
+    ["index", "Home", "index.html"],
     ["archive", "Archive", "archive.html"],
     ["projects", "Projects", featured[0] ? "projects/" + featured[0].slug + ".html" : "archive.html"],
     ["about", "About", "about.html"],
@@ -37,14 +40,13 @@
   ];
   var subs = [["latest", "Latest", "index.html#latest"]];
   groups.forEach(function (g) { subs.push([g.id, g.name, "archive.html#" + g.id]); });
-  subs.push(["all", "All Projects", "archive.html"], ["cv", "CV", "about.html#experience"], ["imprint", "Imprint", "imprint.html"]);
+  subs.push(["all", "All Projects", "archive.html"], ["cv", "CV", "about.html"], ["imprint", "Imprint", "imprint.html"]);
 
   var header = document.getElementById("site-header");
   if (header) {
     var t = '<a class="skip" href="#main">Skip to content</a><nav class="tabbar" aria-label="Main">';
     tabs.forEach(function (tab, i) {
-      t += '<a class="tab' + (i === 0 ? " tab--mark" : "") + '" href="' + root + tab[2] + '"' +
-        (i === 0 ? ' aria-label="Luis Reitberger Archive, home"' : "") +
+      t += '<a class="tab" href="' + root + tab[2] + '"' +
         (page === tab[0] ? ' aria-current="page"' : "") + ">" + tab[1] + "</a>";
     });
     t += '</nav><nav class="subnav" aria-label="Sections"><div class="subnav-inner">';
@@ -177,7 +179,7 @@
   if (list) {
     var pick = featured.concat(finished.filter(function (p) { return featured.indexOf(p) < 0; })).slice(0, 6);
     list.innerHTML = pick.map(function (p) {
-      return '<p class="entry"><a href="' + href(p) + '">' + esc(p.title) + "</a>. " + esc(p.summary) + "</p>";
+      return '<p class="entry"><a href="' + href(p) + '">' + esc(p.title) + "</a>" + pinMark(p) + ". " + esc(p.summary) + "</p>";
     }).join("");
   }
   var dl = document.getElementById("latest-rows");
@@ -205,15 +207,20 @@
     if (input && q) input.value = q;
     var tile = function (p) {
       var on = p.status === "ongoing";
-      var inner = '<span class="title">' + esc(p.title) + "</span>" + '<span class="tile-sub">' + esc(p.sub) + "</span>" +
+      var inner = '<span class="title">' + esc(p.title) + pinMark(p) + "</span>" + '<span class="tile-sub">' + esc(p.sub) + "</span>" +
         '<div class="ph"><img src="' + img(p, 1) + '" alt=""></div><p>' + (on ? "In progress" : esc(p.year) + " &middot; " + esc(p.kind)) + "</p>";
       return on ? '<div class="tile is-ongoing" aria-label="' + esc(p.title) + ', in progress">' + inner + "</div>"
                 : '<a class="tile" href="' + href(p) + '">' + inner + "</a>";
     };
     if (tiles) {
       var html = "";
+      var pins = shown.filter(function (p) { return p.pinned; });
+      if (pins.length) {
+        html += '<section class="tile-group tile-group--pinned" id="pinned"><div class="tile-group-head"><h2 class="display display-s">Pinned</h2><span class="meta">Personal work I am proudest of.</span></div>' +
+          '<div class="tiles">' + pins.map(tile).join("") + "</div></section>";
+      }
       groups.forEach(function (g) {
-        var inG = shown.filter(function (p) { return p.group === g.id; });
+        var inG = shown.filter(function (p) { return p.group === g.id && !p.pinned; });
         if (!inG.length) return;
         html += '<section class="tile-group" id="' + g.id + '"><div class="tile-group-head"><h2 class="display display-s">' + esc(g.name) + '</h2><span class="meta">' + esc(g.note) + "</span></div>" +
           '<div class="tiles">' + inG.map(tile).join("") + "</div></section>";
@@ -224,7 +231,7 @@
       rows.innerHTML = shown.map(function (p) {
         var on = p.status === "ongoing";
         return '<tr' + (on ? ' class="is-ongoing"' : "") + "><td>" + esc(groupName(p.group)) + "</td><td>" +
-          (on ? esc(p.title) + " (in progress)" : '<a href="' + href(p) + '">' + esc(p.title) + "</a>") + "</td>" +
+          (on ? esc(p.title) + " (in progress)" : '<a href="' + href(p) + '">' + esc(p.title) + "</a>" + pinMark(p)) + "</td>" +
           "<td>" + esc(p.year) + "</td><td>" + esc(p.kind) + "</td></tr>";
       }).join("");
     }
@@ -291,5 +298,22 @@
     var newer = finished[(idx - 1 + finished.length) % finished.length];
     if (prev && newer) { prev.href = href(newer); prev.textContent = "\u2039 " + newer.title; }
     if (next && older) { next.href = href(older); next.textContent = older.title + " \u203A"; }
+  }
+
+  /* ---------- about: expand / collapse the timeline ---------- */
+  var tlBtn = document.querySelector("[data-tl-toggle]");
+  if (tlBtn) {
+    var tlItems = document.querySelectorAll(".tl details");
+    var paintTl = function () {
+      var allOpen = Array.prototype.every.call(tlItems, function (d) { return d.open; });
+      tlBtn.textContent = allOpen ? "Collapse all" : "Expand all";
+    };
+    tlBtn.addEventListener("click", function () {
+      var allOpen = Array.prototype.every.call(tlItems, function (d) { return d.open; });
+      tlItems.forEach(function (d) { d.open = !allOpen; });
+      paintTl();
+    });
+    tlItems.forEach(function (d) { d.addEventListener("toggle", paintTl); });
+    paintTl();
   }
 })();
