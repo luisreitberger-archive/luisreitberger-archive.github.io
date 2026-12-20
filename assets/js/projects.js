@@ -309,7 +309,7 @@ window.LR_PROJECTS = [
   "added": "2026-12-20T23:40",
   "images": 6,
   "pinned": false,
-  "covers": 4,
+  "covers": 5,
   "pages": 0
  },
  {

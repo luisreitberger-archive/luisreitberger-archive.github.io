@@ -26,7 +26,7 @@
     var p = String(iso).split("-");
     return months[parseInt(p[1], 10) - 1] + " " + parseInt(p[2], 10) + ", " + p[0];
   }
-  function cover(p) { return p.covers ? root + "assets/projects/" + p.slug + "/cover-01-s.webp?v=2" : ""; }
+  function cover(p) { return p.covers ? root + "assets/projects/" + p.slug + "/cover-01-s.webp?v=3" : ""; }
   function thumb(p, n) {
     return p.covers ? '<div class="ph real"><img src="' + cover(p) + '" alt=""></div>' : '<div class="ph"><img src="' + img(p, n) + '" alt=""></div>';
   }
