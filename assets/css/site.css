@@ -34,21 +34,21 @@
   --display: "EB Garamond", "Apple Garamond", Garamond, "Times New Roman", serif;
   --body: "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", Geneva, Verdana, sans-serif;
 
-  --page: 780px;
-  --wide: 900px;
+  --page: 900px;
+  --wide: 1000px;
 
   /* Aqua materials */
   --aqua-grey: linear-gradient(180deg, #fdfdfd 0%, #f1f1f1 45%, #dcdcdc 50%, #e9e9e9 100%);
   --aqua-grey-hover: linear-gradient(180deg, #ffffff 0%, #f7f7f7 45%, #e6e6e6 50%, #f2f2f2 100%);
-  --aqua-blue: linear-gradient(180deg, #ffe9dc 0%, #ffad80 45%, #ff4f00 50%, #ff7a3a 80%, #ffc6a3 100%);
-  --aqua-blue-hover: linear-gradient(180deg, #fff1e8 0%, #ffbd96 45%, #ff6214 50%, #ff8d52 80%, #ffd4b8 100%);
+  --aqua-blue: linear-gradient(180deg, #fff2ea 0%, #ffc29f 45%, #ff7a33 50%, #ff9a5e 80%, #ffd6bd 100%);
+  --aqua-blue-hover: linear-gradient(180deg, #fff6f0 0%, #ffcfb3 45%, #ff8a4a 50%, #ffa872 80%, #ffdfcb 100%);
 }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--paper) linear-gradient(180deg, #ffe2cf 0px, #fff1e7 120px, #ffffff 340px) no-repeat;
   color: var(--text);
   font-family: var(--body);
   font-size: 11px;
@@ -64,9 +64,7 @@ a:hover { color: #0b2a99; }
 [hidden] { display: none !important; }
 
 /* ---------- header: Aqua tabs on pinstripes, sub-navigation row ---------- */
-.site-header {
-  background: repeating-linear-gradient(180deg, #ffffff 0 2px, #ececec 2px 4px);
-}
+.site-header { background: transparent; }
 .tabbar {
   max-width: var(--wide);
   margin: 0 auto;
@@ -86,20 +84,21 @@ a:hover { color: #0b2a99; }
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid #9a9a9a;
-  border-bottom: 0;
+  border: 0;
   border-radius: 8px 8px 0 0;
-  background: var(--aqua-grey);
-  box-shadow: inset 0 1px 0 #fff;
+  background: linear-gradient(180deg, rgba(255,255,255,0.55), rgba(255,255,255,0.22));
+  -webkit-backdrop-filter: blur(6px) saturate(170%);
+  backdrop-filter: blur(6px) saturate(170%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), inset 0 0 0 1px rgba(255,255,255,0.32), 0 0 0 0.5px rgba(29,29,31,0.09), 0 10px 30px rgba(29,29,31,0.1);
   color: #000;
   font-size: 14px;
   text-decoration: none;
   white-space: nowrap;
 }
-.tab:hover { color: #000; background: var(--aqua-grey-hover); }
+.tab:hover { color: #000; background: linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,255,255,0.4)); }
 .tab[aria-current="page"] {
-  background: linear-gradient(180deg, #e9e9e9 0%, #d9d9d9 45%, #c4c4c4 50%, #d6d6d6 100%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), inset 0 2px 4px rgba(0,0,0,0.12);
+  background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.62));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 0 0 0.5px rgba(29,29,31,0.1), 0 2px 8px rgba(29,29,31,0.08);
 }
 .tab--mark { min-width: 64px; font-family: var(--display); font-size: 19px; letter-spacing: -0.03em; }
 .subnav {
@@ -156,7 +155,7 @@ main { max-width: var(--page); margin: 0 auto; padding: 24px 16px 0; }
   display: grid;
   grid-template-columns: 1.45fr 1fr 1fr;
   grid-template-rows: repeat(2, minmax(0, 1fr));
-  height: 310px;
+  height: 350px;
 }
 .hero-main .display-xl { font-size: clamp(38px, 6vw, 50px); }
 .hero-grid > * { border-left: 1px solid var(--box-line); border-top: 1px solid var(--box-line); min-height: 0; }
