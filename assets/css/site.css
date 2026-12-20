@@ -541,3 +541,4 @@ html.lr-intro body > *:not(.loader) { opacity: 0; }
 .cv-doc-links { align-items: center; }
 .cv-doc-links .btn, .cv-doc-links .btn--gel { display: inline-flex; align-items: center; height: 26px; padding: 0 14px; font-size: 12px; line-height: 1; }
 .pager--top { margin: 0 0 12px; } .pager--top .pager-all { margin: 0 auto; }
+.admin-link { margin-top: 10px; } .admin-link a { color: #b9b9bd; text-decoration: none; font-size: 10px; } .admin-link a:hover { color: #6e6e73; text-decoration: underline; }

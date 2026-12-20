@@ -14,6 +14,7 @@
   var featured = (window.LR_FEATURED || []).map(function (s) { return projects.filter(function (p) { return p.slug === s; })[0]; }).filter(Boolean);
   function groupName(id) { var g = groups.filter(function (x) { return x.id === id; })[0]; return g ? g.name : ""; }
   var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  window.LR_ADMIN_V = "1";
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function esc(s) {
@@ -91,8 +92,25 @@
       '<span class="badge badge--blue"><b>&#9679;</b><span>BEST VIEWED<br>ANYWHERE</span></span>' +
       '<a class="badge" href="https://pages.github.com/" rel="noopener"><b>GH</b><span>HOSTED ON<br>GITHUB</span></a>' +
       "</div>" +
-      '<button class="sound" type="button" aria-pressed="false">Sound: Off</button>';
+      '<button class="sound" type="button" aria-pressed="false">Sound: Off</button>' +
+      '<p class="admin-link"><a href="#admin" data-admin>Admin</a></p>';
   }
+
+  /* ---------- admin mode (loaded only when used) ---------- */
+  var loadAdmin = function (open) {
+    if (window.LR_ADMIN) { if (open) window.LR_ADMIN.open(); return; }
+    var sc = document.createElement("script");
+    sc.src = root + "assets/js/admin.js?v=" + (window.LR_ADMIN_V || "1");
+    sc.onload = function () { if (open) window.LR_ADMIN.open(); };
+    document.body.appendChild(sc);
+  };
+  var hasToken = false;
+  try { hasToken = !!localStorage.getItem("lr-admin-token"); } catch (e) {}
+  if (hasToken) loadAdmin(false);
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-admin]");
+    if (a) { e.preventDefault(); loadAdmin(true); }
+  });
 
   /* ---------- sound (off by default, remembered) ---------- */
   var soundBtn = document.querySelector(".sound");
@@ -172,8 +190,8 @@
   if (cards) {
     var c = "";
     featured.slice(0, 3).forEach(function (p) {
-      c += '<a class="box card" href="' + href(p) + '"><span class="title">' + esc(p.title) + "</span>" +
-        '<div class="body"><p>' + esc(p.summary) + '</p>' + thumb(p, 2) + '</div></a>';
+      c += '<a class="box card" href="' + href(p) + '"><span class="title" data-pk="' + p.slug + '.title">' + esc(p.title) + "</span>" +
+        '<div class="body"><p data-pk="' + p.slug + '.summary">' + esc(p.summary) + '</p>' + thumb(p, 2) + '</div></a>';
     });
     c += '<a class="box card" href="' + root + 'archive.html"><span class="title">The Archive.</span>' +
       '<div class="body"><p>University and personal work. ' + projects.length + ' entries so far.</p><div class="ph"><img src="' + root + 'assets/img/studio.svg" alt=""></div></div></a>';
@@ -183,7 +201,7 @@
   if (list) {
     var pick = featured.concat(finished.filter(function (p) { return featured.indexOf(p) < 0; })).slice(0, 6);
     list.innerHTML = pick.map(function (p) {
-      return '<p class="entry"><a href="' + href(p) + '">' + esc(p.title) + "</a>" + pinMark(p) + ". " + esc(p.summary) + "</p>";
+      return '<p class="entry"><a href="' + href(p) + '">' + esc(p.title) + "</a>" + pinMark(p) + '. <span data-pk="' + p.slug + '.summary">' + esc(p.summary) + "</span></p>";
     }).join("");
   }
   var dl = document.getElementById("latest-rows");
@@ -211,7 +229,7 @@
     if (input && q) input.value = q;
     var tile = function (p) {
       var on = p.status === "ongoing";
-      var inner = '<span class="title">' + esc(p.title) + pinMark(p) + "</span>" + '<span class="tile-sub">' + esc(p.sub) + "</span>" +
+      var inner = '<span class="title"><span data-pk="' + p.slug + '.title">' + esc(p.title) + "</span>" + pinMark(p) + "</span>" + '<span class="tile-sub" data-pk="' + p.slug + '.sub">' + esc(p.sub) + "</span>" +
         '' + thumb(p, 1) + '<p>' + (on ? "In progress" : esc(p.year) + " &middot; " + esc(p.kind)) + "</p>";
       return on ? '<div class="tile is-ongoing" aria-label="' + esc(p.title) + ', in progress">' + inner + "</div>"
                 : '<a class="tile" href="' + href(p) + '">' + inner + "</a>";
