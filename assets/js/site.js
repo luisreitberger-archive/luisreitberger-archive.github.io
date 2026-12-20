@@ -295,13 +295,7 @@
     });
     show(1);
 
-    var idx = finished.indexOf(proj);
-    var prev = document.getElementById("pager-prev");
-    var next = document.getElementById("pager-next");
-    var older = finished[(idx + 1) % finished.length];
-    var newer = finished[(idx - 1 + finished.length) % finished.length];
-    if (prev && newer) { prev.href = href(newer); prev.textContent = "\u2039 " + newer.title; }
-    if (next && older) { next.href = href(older); next.textContent = older.title + " \u203A"; }
+
   }
 
   /* ---------- about: expand / collapse the timeline ---------- */
@@ -319,6 +313,20 @@
     });
     tlItems.forEach(function (d) { d.addEventListener("toggle", paintTl); });
     paintTl();
+  }
+
+  /* ---------- project pager (top of project pages) ---------- */
+  var pgPrev = document.getElementById("pager-prev");
+  if (pgPrev) {
+    var here = location.pathname.split("/").pop().replace(".html", "");
+    var proj = finished.filter(function (p) { return p.slug === here; })[0];
+    var idx = finished.indexOf(proj);
+    var prev = document.getElementById("pager-prev");
+    var next = document.getElementById("pager-next");
+    var older = finished[(idx + 1) % finished.length];
+    var newer = finished[(idx - 1 + finished.length) % finished.length];
+    if (prev && newer) { prev.href = href(newer); prev.textContent = "\u2039 " + newer.title; }
+    if (next && older) { next.href = href(older); next.textContent = older.title + " \u203A"; }
   }
 
   /* ---------- project covers ---------- */

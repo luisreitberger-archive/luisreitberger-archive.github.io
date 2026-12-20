@@ -540,3 +540,4 @@ html.lr-intro body > *:not(.loader) { opacity: 0; }
 @media (max-width: 560px) { .cv-slide--doc { gap: 18px; } .cv-doc img { width: 110px; } .cv-doc-name { font-size: 20px; } .cv-doc-links { flex-direction: column; } }
 .cv-doc-links { align-items: center; }
 .cv-doc-links .btn, .cv-doc-links .btn--gel { display: inline-flex; align-items: center; height: 26px; padding: 0 14px; font-size: 12px; line-height: 1; }
+.pager--top { margin: 0 0 12px; } .pager--top .pager-all { margin: 0 auto; }
