@@ -297,7 +297,7 @@ window.LR_PROJECTS = [
  },
  {
   "slug": "tiktok-valentincza",
-  "title": "@valentincza",
+  "title": "@valentin.cza",
   "sub": "TikTok",
   "group": "personal",
   "status": "done",

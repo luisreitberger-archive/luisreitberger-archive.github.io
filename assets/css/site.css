@@ -545,8 +545,13 @@ html.lr-intro body > *:not(.loader) { opacity: 0; }
 
 /* home: one-line project texts */
 .oneline { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.card .body p.oneline { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .home-meta { display: block; margin: 3px 0 0; font-size: 11px; font-weight: 400; color: #6e6e73; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .entry.oneline { white-space: normal; }
 .entry.oneline > span[data-pk] { }
 .card .body p.home-meta { font-weight: 400; color: #6e6e73; }
+/* home cards: image, then subtitle and meta at the bottom */
+.cards .card { height: 178px; }
+.cards .card .body { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
+.cards .card .ph { flex: 1; min-height: 0; height: auto; }
+.cards .card-text { text-align: center; }
+.cards .card-text p { text-align: center; }
