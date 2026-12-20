@@ -428,7 +428,7 @@ html.lr-intro body > *:not(.loader) { opacity: 0; }
 /* ---------- cover: one central image, one word ---------- */
 .cover { display: grid; grid-template-columns: 1fr minmax(0, 1fr) 1fr; align-items: center; gap: 8px; padding: 44px 0 34px; }
 .cover-img img { display: block; width: 100%; max-width: 240px; height: auto; margin: 0 auto; }
-.cover-title { text-align: right; font-size: clamp(48px, 7.4vw, 84px); letter-spacing: -0.045em; line-height: 0.9; }
+.cover-title { text-align: right; font-size: clamp(36px, 5vw, 60px); letter-spacing: -0.045em; line-height: 0.9; }
 .cover-name { text-align: left; font-size: clamp(18px, 2.4vw, 26px); line-height: 1.15; color: #6e6e73; margin: 0; white-space: nowrap; }
 .cover-years { display: block; font-size: 0.62em; letter-spacing: 0.04em; color: #9a9a9e; margin-top: 4px; }
 @media (max-width: 640px) {
