@@ -1,35 +1,294 @@
-/* The archive's contents. Add a project here and give it a page in /projects/.
-   Newest first. Everything on the Index and Archive pages is built from this list. */
-window.LR_PROJECTS = [
-  {
-    slug: "placeholder-03",
-    no: "03",
-    title: "Placeholder Project 03",
-    year: "2026",
-    kind: "Category to follow",
-    summary: "Short one-line description of the project. What it is and what it was for.",
-    added: "2026-12-20",
-    images: 6
-  },
-  {
-    slug: "placeholder-02",
-    no: "02",
-    title: "Placeholder Project 02",
-    year: "2026",
-    kind: "Category to follow",
-    summary: "Short one-line description of the project. What it is and what it was for.",
-    added: "2026-12-20",
-    images: 6
-  },
-  {
-    slug: "placeholder-01",
-    no: "01",
-    title: "Placeholder Project 01",
-    year: "2026",
-    kind: "Category to follow",
-    summary: "Short one-line description of the project. What it is and what it was for.",
-    added: "2026-12-20",
-    images: 6
-  }
+/* The archive's contents. Generated: edit /tmp/gen/data.py (mirror: portfolio/gen/) and re-run the generator.
+   status 'ongoing' = shown greyed out without a page. */
+window.LR_GROUPS = [
+ {
+  "id": "year-1",
+  "name": "Year 1",
+  "note": "Istituto Marangoni, first year. Finished work."
+ },
+ {
+  "id": "year-2",
+  "name": "Year 2",
+  "note": "Istituto Marangoni, second year. In progress, coming soon."
+ },
+ {
+  "id": "personal",
+  "name": "Personal",
+  "note": "Brands, software and content made on my own."
+ },
+ {
+  "id": "other",
+  "name": "Other",
+  "note": "Applications and side projects."
+ }
 ];
+window.LR_PROJECTS = [
+ {
+  "slug": "code-burberry-fw27",
+  "title": "CODE",
+  "sub": "Burberry FW27 Collection",
+  "group": "year-1",
+  "status": "done",
+  "year": "2026",
+  "kind": "Collection",
+  "summary": "A Burberry collection for Fall/Winter 2027.",
+  "context": "University, Istituto Marangoni",
+  "ph": 1,
+  "added": "2026-12-20",
+  "images": 6
+ },
+ {
+  "slug": "return-to-cliveden",
+  "title": "Return to Cliveden",
+  "sub": "Burberry Promotional Mix",
+  "group": "year-1",
+  "status": "done",
+  "year": "2026",
+  "kind": "Campaign",
+  "summary": "A promotional mix and campaign for Burberry.",
+  "context": "University, Istituto Marangoni",
+  "ph": 2,
+  "added": "2026-12-20",
+  "images": 6
+ },
+ {
+  "slug": "community-mansion",
+  "title": "Community Mansion",
+  "sub": "Nude Project event and strategy",
+  "group": "year-1",
+  "status": "done",
+  "year": "2026",
+  "kind": "Event & Communication",
+  "summary": "A community event and communication strategy for Nude Project.",
+  "context": "University, Istituto Marangoni",
+  "ph": 3,
+  "added": "2026-12-20",
+  "images": 6
+ },
+ {
+  "slug": "burberry-ss27-merchandising",
+  "title": "Burberry SS27",
+  "sub": "Merchandising Plan",
+  "group": "year-1",
+  "status": "done",
+  "year": "2026",
+  "kind": "Merchandising",
+  "summary": "A collection merchandising plan for Burberry Spring/Summer 2027.",
+  "context": "University, Istituto Marangoni",
+  "ph": 1,
+  "added": "2026-12-20",
+  "images": 6
+ },
+ {
+  "slug": "burberry-brand-analysis",
+  "title": "Burberry Brand Analysis",
+  "sub": "Brand Strategy",
+  "group": "year-1",
+  "status": "done",
+  "year": "2026",
+  "kind": "Brand Analysis",
+  "summary": "An analysis of the Burberry brand.",
+  "context": "University, Istituto Marangoni",
+  "ph": 2,
+  "added": "2026-12-20",
+  "images": 6
+ },
+ {
+  "slug": "textile-research-book",
+  "title": "Textile Research Book",
+  "sub": "Material Science",
+  "group": "year-1",
+  "status": "done",
+  "year": "2026",
+  "kind": "Research",
+  "summary": "A research book on textiles and materials.",
+  "context": "University, Istituto Marangoni",
+  "ph": 3,
+  "added": "2026-12-20",
+  "images": 6
+ },
+ {
+  "slug": "catalyst",
+  "title": "Catalyst",
+  "sub": "Graphic Design",
+  "group": "year-1",
+  "status": "done",
+  "year": "2026",
+  "kind": "Graphic Design",
+  "summary": "A graphic design project.",
+  "context": "University, Istituto Marangoni",
+  "ph": 1,
+  "added": "2026-12-20",
+  "images": 6
+ },
+ {
+  "slug": "off-white-36",
+  "title": "36°",
+  "sub": "Off-White Capsule",
+  "group": "year-2",
+  "status": "ongoing",
+  "year": "2026",
+  "kind": "Capsule Collection",
+  "summary": "Fashion design, planning and production of an Off-White capsule.",
+  "context": "University, Istituto Marangoni",
+  "ph": 2,
+  "added": "2026-12-20",
+  "images": 6
+ },
+ {
+  "slug": "bottega-veneta-analysis",
+  "title": "Bottega Veneta",
+  "sub": "Analysis and New SBA",
+  "group": "year-2",
+  "status": "ongoing",
+  "year": "2026",
+  "kind": "Brand Analysis",
+  "summary": "An analysis of Bottega Veneta and a new strategic business area.",
+  "context": "University, Istituto Marangoni",
+  "ph": 3,
+  "added": "2026-12-20",
+  "images": 6
+ },
+ {
+  "slug": "frosted-translucency",
+  "title": "Frosted Translucency",
+  "sub": "Trend Forecasting",
+  "group": "year-2",
+  "status": "ongoing",
+  "year": "2026",
+  "kind": "Trend Forecasting",
+  "summary": "A trend forecast around frosted, translucent surfaces.",
+  "context": "University, Istituto Marangoni",
+  "ph": 1,
+  "added": "2026-12-20",
+  "images": 6
+ },
+ {
+  "slug": "streetwear-industry-analysis",
+  "title": "Streetwear Industry Analysis",
+  "sub": "Industry Report",
+  "group": "year-2",
+  "status": "ongoing",
+  "year": "2026",
+  "kind": "Industry Analysis",
+  "summary": "An analysis of the streetwear industry.",
+  "context": "University, Istituto Marangoni",
+  "ph": 2,
+  "added": "2026-12-20",
+  "images": 6
+ },
+ {
+  "slug": "strategy",
+  "title": "Strategy",
+  "sub": "Fashion Management",
+  "group": "year-2",
+  "status": "ongoing",
+  "year": "2026",
+  "kind": "Strategy",
+  "summary": "A strategy project in fashion management.",
+  "context": "University, Istituto Marangoni",
+  "ph": 3,
+  "added": "2026-12-20",
+  "images": 6
+ },
+ {
+  "slug": "history-journal",
+  "title": "History Journal",
+  "sub": "History of Contemporary Fashion",
+  "group": "year-2",
+  "status": "ongoing",
+  "year": "2026",
+  "kind": "Journal",
+  "summary": "A journal on the history of contemporary fashion.",
+  "context": "University, Istituto Marangoni",
+  "ph": 1,
+  "added": "2026-12-20",
+  "images": 6
+ },
+ {
+  "slug": "athletic-shreds",
+  "title": "Athletic Shreds",
+  "sub": "Coach Operation System",
+  "group": "personal",
+  "status": "done",
+  "year": "2026",
+  "kind": "Software",
+  "summary": "An end-to-end coaching system: a client web app and a coach admin app.",
+  "context": "Personal / freelance",
+  "ph": 2,
+  "added": "2026-12-20",
+  "images": 6
+ },
+ {
+  "slug": "imsety",
+  "title": "Imsety",
+  "sub": "Streetwear Brand",
+  "group": "personal",
+  "status": "done",
+  "year": "2022–2023",
+  "kind": "Brand",
+  "summary": "My own streetwear brand, founded at 18. 100+ pieces and full creative direction.",
+  "context": "Personal",
+  "ph": 3,
+  "added": "2026-12-20",
+  "images": 6
+ },
+ {
+  "slug": "stacio",
+  "title": "Stacio",
+  "sub": "Custom Streetwear Brand",
+  "group": "personal",
+  "status": "done",
+  "year": "2024",
+  "kind": "Brand",
+  "summary": "A custom streetwear brand.",
+  "context": "Personal",
+  "ph": 1,
+  "added": "2026-12-20",
+  "images": 6
+ },
+ {
+  "slug": "tiktok-valentincza",
+  "title": "@valentincza",
+  "sub": "TikTok",
+  "group": "personal",
+  "status": "done",
+  "year": "2025–2026",
+  "kind": "Content",
+  "summary": "Personal content on health, life optimization and entrepreneurship. 17k followers.",
+  "context": "Personal",
+  "ph": 2,
+  "added": "2026-12-20",
+  "images": 6
+ },
+ {
+  "slug": "talent-scholarship",
+  "title": "Talent Scholarship",
+  "sub": "Istituto Marangoni, accepted",
+  "group": "other",
+  "status": "done",
+  "year": "2025",
+  "kind": "Application",
+  "summary": "My application for the Istituto Marangoni Talent Scholarship. Accepted.",
+  "context": "Application",
+  "ph": 3,
+  "added": "2026-12-20",
+  "images": 6
+ },
+ {
+  "slug": "im-conscious",
+  "title": "I’M Conscious",
+  "sub": "Project",
+  "group": "other",
+  "status": "ongoing",
+  "year": "2026",
+  "kind": "Project",
+  "summary": "An ongoing project.",
+  "context": "Other",
+  "ph": 1,
+  "added": "2026-12-20",
+  "images": 6
+ }
+];
+window.LR_FEATURED = ["code-burberry-fw27", "athletic-shreds", "community-mansion"];
 window.LR_UPDATED = "2026-12-20";

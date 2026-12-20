@@ -436,3 +436,12 @@ html.lr-intro body > *:not(.loader) { opacity: 0; }
   .cover-img { grid-column: 1 / -1; order: 3; }
 }
 }
+
+/* ---------- archive groups (Year 1, Year 2, Personal, Other) ---------- */
+.tile-group + .tile-group { border-top: 1px solid var(--box-line); }
+.tile-group-head { display: flex; align-items: baseline; gap: 12px; padding: 14px 20px 6px; scroll-margin-top: 20px; }
+.tile-group .tiles { border-top: 1px solid var(--box-line); }
+.tile-sub { font-size: 10px; color: #6e6e73; margin-top: 3px; }
+.tile.is-ongoing { opacity: 0.42; filter: grayscale(1); cursor: default; }
+.tile.is-ongoing p { color: #ff4f00; }
+.table tr.is-ongoing td { color: #9a9a9e; }

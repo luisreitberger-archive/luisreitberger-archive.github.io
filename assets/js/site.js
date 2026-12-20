@@ -6,6 +6,10 @@
   var page = doc.getAttribute("data-page") || "";
   var sub = doc.getAttribute("data-sub") || "";
   var projects = window.LR_PROJECTS || [];
+  var groups = window.LR_GROUPS || [];
+  var finished = projects.filter(function (p) { return p.status !== "ongoing"; });
+  var featured = (window.LR_FEATURED || []).map(function (s) { return projects.filter(function (p) { return p.slug === s; })[0]; }).filter(Boolean);
+  function groupName(id) { var g = groups.filter(function (x) { return x.id === id; })[0]; return g ? g.name : ""; }
   var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -18,8 +22,8 @@
     var p = String(iso).split("-");
     return months[parseInt(p[1], 10) - 1] + " " + parseInt(p[2], 10) + ", " + p[0];
   }
-  function img(slug, n) {
-    return root + "assets/img/" + slug.replace("placeholder", "project") + "-" + String(n).padStart(2, "0") + ".svg";
+  function img(p, n) {
+    return root + "assets/img/project-0" + (p.ph || 1) + "-" + String(n).padStart(2, "0") + ".svg";
   }
   function href(p) { return root + "projects/" + p.slug + ".html"; }
 
@@ -27,12 +31,12 @@
   var tabs = [
     ["index", "LR", "index.html"],
     ["archive", "Archive", "archive.html"],
-    ["projects", "Projects", projects[0] ? "projects/" + projects[0].slug + ".html" : "archive.html"],
+    ["projects", "Projects", featured[0] ? "projects/" + featured[0].slug + ".html" : "archive.html"],
     ["about", "About", "about.html"],
     ["contact", "Contact", "contact.html"]
   ];
   var subs = [["latest", "Latest", "index.html#latest"]];
-  projects.slice(0, 5).forEach(function (p) { subs.push([p.slug, "No. " + p.no, "projects/" + p.slug + ".html"]); });
+  groups.forEach(function (g) { subs.push([g.id, g.name, "archive.html#" + g.id]); });
   subs.push(["all", "All Projects", "archive.html"], ["cv", "CV", "about.html#experience"], ["imprint", "Imprint", "imprint.html"]);
 
   var header = document.getElementById("site-header");
@@ -147,39 +151,41 @@
     projects.slice(0, 3).forEach(function (p, i) {
       cells += '<a class="hero-cell' + (i === 0 ? " hero-cell--tall" : "") + '" href="' + href(p) + '"' + (i === 0 ? ' style="grid-row: span 2"' : "") + ">" +
         '<span class="title">' + esc(p.title) + "</span>" +
-        '<div class="ph"><img src="' + img(p.slug, 1) + '" alt=""></div>' +
+        '<div class="ph"><img src="' + img(p, 1) + '" alt=""></div>' +
         '<span class="cap">' + esc(p.year) + " &middot; " + esc(p.kind) + "</span></a>";
     });
     hero.outerHTML = cells;
   }
   var news = document.getElementById("news-item");
-  if (news && projects[0]) {
-    news.innerHTML = '<a href="' + href(projects[0]) + '">' + esc(projects[0].title) + " added to the Archive.</a>";
+  if (news) {
+    news.innerHTML = '<a href="' + root + 'archive.html">The Archive is open: ' + projects.length + " projects from university and personal work.</a>";
     var when = document.getElementById("news-when");
-    if (when) when.textContent = fmtDate(projects[0].added);
+    if (when) when.textContent = fmtDate(window.LR_UPDATED || "2026-12-20");
   }
   var cards = document.getElementById("cards");
   if (cards) {
     var c = "";
-    projects.slice(0, 3).forEach(function (p, i) {
-      c += '<a class="box card" href="' + href(p) + '"><span class="title">' + esc(p.title.replace("Placeholder ", "")) + "</span>" +
-        '<div class="body"><p>' + esc(p.summary) + '</p><div class="ph"><img src="' + img(p.slug, 2 + i) + '" alt=""></div></div></a>';
+    featured.slice(0, 3).forEach(function (p) {
+      c += '<a class="box card" href="' + href(p) + '"><span class="title">' + esc(p.title) + "</span>" +
+        '<div class="body"><p>' + esc(p.summary) + '</p><div class="ph"><img src="' + img(p, 2) + '" alt=""></div></div></a>';
     });
     c += '<a class="box card" href="' + root + 'archive.html"><span class="title">The Archive.</span>' +
-      '<div class="body"><p>Every project, newest first. ' + projects.length + ' entries so far.</p><div class="ph"><img src="' + root + 'assets/img/studio.svg" alt=""></div></div></a>';
+      '<div class="body"><p>University and personal work. ' + projects.length + ' entries so far.</p><div class="ph"><img src="' + root + 'assets/img/studio.svg" alt=""></div></div></a>';
     cards.innerHTML = c;
   }
   var list = document.getElementById("project-list");
   if (list) {
-    list.innerHTML = projects.map(function (p) {
+    var pick = featured.concat(finished.filter(function (p) { return featured.indexOf(p) < 0; })).slice(0, 6);
+    list.innerHTML = pick.map(function (p) {
       return '<p class="entry"><a href="' + href(p) + '">' + esc(p.title) + "</a>. " + esc(p.summary) + "</p>";
     }).join("");
   }
   var dl = document.getElementById("latest-rows");
   if (dl) {
-    dl.innerHTML = projects.map(function (p) {
-      return '<div class="dl-row"><a href="' + href(p) + '">' + esc(p.title.replace("Placeholder ", "")) + '</a><span class="meta">&mdash; ' + esc(p.year) + "</span></div>";
-    }).join("") + '<div class="dl-row"><a href="' + root + 'archive.html">More projects</a></div>';
+    dl.innerHTML = groups.map(function (g) {
+      var n = projects.filter(function (p) { return p.group === g.id; }).length;
+      return '<div class="dl-row"><a href="' + root + 'archive.html#' + g.id + '">' + esc(g.name) + '</a><span class="meta">&mdash; ' + n + " projects</span></div>";
+    }).join("") + '<div class="dl-row"><a href="' + root + 'archive.html">All projects</a></div>';
   }
 
   /* ---------- archive ---------- */
@@ -189,7 +195,7 @@
     var q = (new URLSearchParams(location.search).get("q") || "").trim();
     var ql = q.toLowerCase();
     var shown = projects.filter(function (p) {
-      return !ql || (p.title + " " + p.summary + " " + p.kind + " " + p.year).toLowerCase().indexOf(ql) > -1;
+      return !ql || (p.title + " " + p.sub + " " + p.summary + " " + p.kind + " " + p.year).toLowerCase().indexOf(ql) > -1;
     });
     var status = document.getElementById("archive-status");
     if (status) {
@@ -197,15 +203,28 @@
     }
     var input = document.getElementById("q");
     if (input && q) input.value = q;
+    var tile = function (p) {
+      var on = p.status === "ongoing";
+      var inner = '<span class="title">' + esc(p.title) + "</span>" + '<span class="tile-sub">' + esc(p.sub) + "</span>" +
+        '<div class="ph"><img src="' + img(p, 1) + '" alt=""></div><p>' + (on ? "In progress" : esc(p.year) + " &middot; " + esc(p.kind)) + "</p>";
+      return on ? '<div class="tile is-ongoing" aria-label="' + esc(p.title) + ', in progress">' + inner + "</div>"
+                : '<a class="tile" href="' + href(p) + '">' + inner + "</a>";
+    };
     if (tiles) {
-      tiles.innerHTML = shown.map(function (p) {
-        return '<a class="tile" href="' + href(p) + '"><span class="title">' + esc(p.title) + "</span>" +
-          '<div class="ph"><img src="' + img(p.slug, 1) + '" alt=""></div><p>' + esc(p.year) + " &middot; " + esc(p.kind) + "</p></a>";
-      }).join("") || '<div class="empty">Nothing in the archive matches that yet.</div>';
+      var html = "";
+      groups.forEach(function (g) {
+        var inG = shown.filter(function (p) { return p.group === g.id; });
+        if (!inG.length) return;
+        html += '<section class="tile-group" id="' + g.id + '"><div class="tile-group-head"><h2 class="display display-s">' + esc(g.name) + '</h2><span class="meta">' + esc(g.note) + "</span></div>" +
+          '<div class="tiles">' + inG.map(tile).join("") + "</div></section>";
+      });
+      tiles.innerHTML = html || '<div class="empty">Nothing in the archive matches that yet.</div>';
     }
     if (rows) {
       rows.innerHTML = shown.map(function (p) {
-        return '<tr><td class="num">' + esc(p.no) + '</td><td><a href="' + href(p) + '">' + esc(p.title) + "</a></td>" +
+        var on = p.status === "ongoing";
+        return '<tr' + (on ? ' class="is-ongoing"' : "") + "><td>" + esc(groupName(p.group)) + "</td><td>" +
+          (on ? esc(p.title) + " (in progress)" : '<a href="' + href(p) + '">' + esc(p.title) + "</a>") + "</td>" +
           "<td>" + esc(p.year) + "</td><td>" + esc(p.kind) + "</td></tr>";
       }).join("");
     }
@@ -240,12 +259,12 @@
     var thumbs = viewer.querySelector(".thumbs");
     var th = "";
     for (var i = 1; i <= total; i++) {
-      th += '<button type="button" data-n="' + i + '" aria-label="Image ' + i + " of " + total + '"><img src="' + img(slug, i) + '" alt=""></button>';
+      th += '<button type="button" data-n="' + i + '" aria-label="Image ' + i + " of " + total + '"><img src="' + img(proj || {}, i) + '" alt=""></button>';
     }
     thumbs.innerHTML = th;
     var show = function (n) {
       cur = (n - 1 + total) % total + 1;
-      stage.src = img(slug, cur);
+      stage.src = img(proj || {}, cur);
       stage.alt = "Image " + cur + " of " + total;
       count.textContent = "Image " + String(cur).padStart(2, "0") + " of " + String(total).padStart(2, "0");
       cap.textContent = "Caption for image " + String(cur).padStart(2, "0") + ". Material, technique or context goes here.";
@@ -265,11 +284,11 @@
     });
     show(1);
 
-    var idx = projects.indexOf(proj);
+    var idx = finished.indexOf(proj);
     var prev = document.getElementById("pager-prev");
     var next = document.getElementById("pager-next");
-    var older = projects[(idx + 1) % projects.length];
-    var newer = projects[(idx - 1 + projects.length) % projects.length];
+    var older = finished[(idx + 1) % finished.length];
+    var newer = finished[(idx - 1 + finished.length) % finished.length];
     if (prev && newer) { prev.href = href(newer); prev.textContent = "\u2039 " + newer.title; }
     if (next && older) { next.href = href(older); next.textContent = older.title + " \u203A"; }
   }
