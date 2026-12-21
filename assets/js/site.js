@@ -439,11 +439,13 @@
       vI = (i - 1 + vN) % vN + 1;
       clips.forEach(function (c, k) {
         var on = k + 1 === vI;
-        if (!on) c.querySelector("video").pause();
+        var cv = c.querySelector("video");
+        if (!on && cv) cv.pause();
         c.hidden = !on;
       });
       vThumbs.forEach(function (t, k) { t.setAttribute("aria-current", k + 1 === vI ? "true" : "false"); });
-      vCount.textContent = "Video " + vI + " of " + vN;
+      vCount.textContent = vd.classList.contains("gdoc") ? (clips[vI - 1].getAttribute("data-kind") + " " + vI + " of " + vN) : ("Video " + vI + " of " + vN);
+      var th = vThumbs[vI - 1]; if (th && vd.classList.contains("gdoc")) { var nav = th.parentNode, nr = nav.getBoundingClientRect(), tr = th.getBoundingClientRect(); nav.scrollTop += (tr.top - nr.top) - (nav.clientHeight - tr.height) / 2; }
       var href = clips[vI - 1].getAttribute("data-link");
       if (vLink) { vLink.hidden = !href; if (href) vLink.href = href; }
     };
@@ -469,8 +471,15 @@
       big: '<svg viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z" fill="currentColor"/></svg>'
     };
     var mmss = function (t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
+    var stageEl = vd.querySelector(".vdoc-stage");
+    if (stageEl) stageEl.addEventListener("keydown", function (e) {
+      if (e.target.closest && e.target.closest(".vp-track")) return;
+      if (e.key === "ArrowLeft") { vShow(vI - 1); e.preventDefault(); }
+      if (e.key === "ArrowRight") { vShow(vI + 1); e.preventDefault(); }
+    });
     clips.forEach(function (c) {
       var v = c.querySelector("video");
+      if (!v) return;
       v.removeAttribute("controls");
       var wrap = document.createElement("div");
       wrap.className = "vp";

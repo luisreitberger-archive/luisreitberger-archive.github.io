@@ -580,3 +580,12 @@ html.lr-intro body > *:not(.loader) { opacity: 0; }
 .vp-track { position: relative; flex: 1; height: 10px; border: 1px solid #8c8c8c; border-radius: 5px; background: linear-gradient(180deg, #d9d9d9, #f6f6f6); cursor: pointer; overflow: hidden; }
 .vp-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(180deg, #ffd2b3 0%, #ff9a55 42%, #ff4f00 52%, #ff6a1f 80%, #ffa66b 100%); }
 .vdoc:fullscreen .vp { height: 100%; }
+
+/* ---------- mixed gallery (images and videos, same viewer) ---------- */
+.gdoc .doc-thumbs img { width: 64px; height: 80px; object-fit: cover; }
+.gdoc .vdoc-stage { background: linear-gradient(180deg, #d9cbb6, #c9b79e); }
+.gdoc .vdoc-clip figcaption { color: #3a3128; text-shadow: none; }
+.vdoc-clip--img img { flex: 1; min-height: 0; height: 100%; width: auto; max-width: 100%; object-fit: contain; box-shadow: 0 4px 14px rgba(0,0,0,0.25); }
+.gdoc .vp { aspect-ratio: 9 / 16; }
+.gdoc:fullscreen .vdoc-clip--img img { height: 100%; }
+.cv-doc--gallery img { width: 170px; height: auto; box-shadow: 0 6px 22px rgba(0,0,0,0.25); }

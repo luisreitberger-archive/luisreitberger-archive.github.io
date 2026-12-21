@@ -269,13 +269,13 @@ window.LR_PROJECTS = [
   "status": "done",
   "year": "2024–2025",
   "kind": "Brand",
-  "summary": "A custom streetwear brand.",
+  "summary": "A concept brand for custom, made-to-order jeans.",
   "context": "Personal",
   "ph": 1,
-  "added": "2026-12-20",
+  "added": "2026-12-21T12:30",
   "images": 6,
   "pinned": false,
-  "covers": 0,
+  "covers": 5,
   "pages": 0
  },
  {
